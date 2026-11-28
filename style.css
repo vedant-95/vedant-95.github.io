@@ -23,8 +23,8 @@ a{color:#1a3cff}
 .window.minimized .body{display:none}
 .intro{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 20%,#ffe0f4 0 18%,transparent 19%),radial-gradient(circle at 88% 80%,#d8f7c8 0 20%,transparent 21%),radial-gradient(circle at 85% 15%,#d9e6ff 0 16%,transparent 17%),#fafafe}
 .big{width:100%;display:grid;place-items:center;font-size:32px;font-weight:700;color:#7c6cf2;letter-spacing:.06em;text-align:center;line-height:1.1}
-.big span{grid-area:1/1;opacity:0;transition:opacity .3s}
-.big span.on{opacity:1}
+.big span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;will-change:opacity;transform:translateZ(0)}
+.big span.on{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 .reviews{max-height:260px}
 .review{display:flex;gap:10px;margin-bottom:14px}
 .review .face{flex:none;width:40px;height:40px;border:1px solid #000;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:700}
@@ -113,7 +113,7 @@ a{color:#1a3cff}
 .social:hover::after,.social:focus-visible::after{opacity:1}
 
 @media (max-width:768px){
-  body{overflow:auto}
+  html,body{height:auto}body{overflow:visible}
   .desktop{position:static;padding:16px 16px 70px;display:flex;flex-direction:column;gap:18px}
   .left,.icons,.me{position:static;transform:none;width:auto}
   .left{order:3}.window{width:100%}
