@@ -27,7 +27,7 @@ const JOBS = [
   { co: "LendingClub", title: "Senior Data Scientist", years: "2025", dates: "Jan - Dec 2025 · San Francisco", from: 2025, to: 2025.97, color: "#2f8f1f", client: true, badge: "$45M",
     pts: ["Led 3 analysts owning the partner marketing channel, 30% of LendingClub's revenue.", "Uplift models (T-learners) that found persuadable borrowers: $45M in incremental loans.",
       "A/B test on the biggest partner's application form: $20M lift.", "Kept weekly loan issuances within 2% of forecast."] },
-  { co: "ML platform", title: "Senior Data Scientist", years: "2026-now", dates: "Jan 2026 - now · Foster City", from: 2026, to: 2026.8, color: "#ff4fa3", client: true, now: true,
+  { co: "ML platform", title: "Data Science Manager", years: "2026-now", dates: "Jan 2026 - now · Foster City", from: 2026, to: 2026.8, color: "#ff4fa3", client: true, now: true,
     pts: ["Leading product development of a self-serve ML platform on AWS (S3, SageMaker). Enterprise marketing teams use it to build their own propensity models.",
       "Cross-sell and up-sell response models (XGBoost, Random Forest) that pick campaign audiences.", "Built a performance dashboard suite for leadership, end to end."] },
   { co: "EXL Services", title: "Consulting", years: "2021-now", dates: "Mar 2021 - now", from: 2021.17, to: 2026.8, band: true, color: "#1a3cff",
@@ -42,7 +42,7 @@ const SKILLS = ["Causal inference", "Uplift modeling", "A/B testing", "Marketing
 const pct = y => ((y - 2017) * 10).toFixed(1) + "%";
 const ROWS = JOBS.filter(j => !j.band && !j.cert).reverse();
 const WORK_HTML = `
-  <p><b>Senior Data Scientist</b>, 8 years in payments, lending and fraud. I measure what actually works (causal inference, A/B tests, uplift models) and build the ML that acts on it.</p>
+  <p><b>Data Science Manager</b>, 8 years in payments, lending and fraud. I measure what actually works (causal inference, A/B tests, uplift models) and build the ML that acts on it.</p>
   <div class="stats">
     <div><b>$45M</b>incremental loans from my uplift models</div>
     <div><b>$20M</b>lift from an A/B test</div>
@@ -104,6 +104,6 @@ const FOLDERS = [
 
   { id: "resume", label: "resume.pdf", icon: "doc", img: "img/icons/resume.webp", title: "resume.pdf",
     html: `
-      <p>Senior Data Scientist. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
+      <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
       <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` }
 ];
