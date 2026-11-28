@@ -51,8 +51,11 @@ document.getElementById("reviews").innerHTML = REVIEWS.map(r =>
   `<div class="review"><div class="face">${r.name[0]}</div><div><b>${r.name}</b>, <em>${r.role}</em><p>${r.text}</p></div></div>`).join("");
 document.querySelectorAll(".left .window").forEach(draggable);
 
+// Every role is its own stacked <span>; only opacity changes, the text never does (avoids stale letters on iOS Safari).
 let ri = 0; const role = document.getElementById("role");
-setInterval(() => { role.style.opacity = 0; setTimeout(() => { role.textContent = ROLES[++ri % ROLES.length]; role.style.opacity = 1; }, 300); }, 2200);
+role.innerHTML = ROLES.map((r, i) => `<span${i ? "" : ' class="on"'}>${r}</span>`).join("");
+const roles = role.children;
+setInterval(() => { roles[ri].classList.remove("on"); ri = (ri + 1) % roles.length; setTimeout(() => roles[ri].classList.add("on"), 300); }, 2200);
 
 document.getElementById("me").onclick = e => e.currentTarget.classList.toggle("open");
 document.getElementById("open-all").onclick = () => FOLDERS.forEach(openFolder);
