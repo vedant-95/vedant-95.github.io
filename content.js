@@ -105,5 +105,5 @@ const FOLDERS = [
   { id: "resume", label: "resume.pdf", icon: "doc", img: "img/icons/resume.webp", title: "resume.pdf",
     html: `
       <p>Senior Data Scientist. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
-      <p><a class="btn" href="#" onclick="return false">download resume.pdf</a></p>` }
+      <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` }
 ];

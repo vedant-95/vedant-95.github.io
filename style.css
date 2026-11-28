@@ -100,6 +100,15 @@ a{color:#1a3cff}
 .bar{position:fixed;left:0;right:0;bottom:0;height:40px;background:#c6f400;border-top:1px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99999}
 .controls button{font:inherit;background:none;border:1px solid #000;padding:3px 12px;margin-left:14px;cursor:pointer;box-shadow:2px 2px 0 #000}
 .controls button:active{transform:translate(2px,2px);box-shadow:none}
+.reach{display:flex;align-items:center;gap:10px}
+.reach span{margin-right:4px}
+.social{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #000;background:#fff;color:#000;box-shadow:2px 2px 0 #000;transition:background .12s,color .12s}
+.social svg{width:16px;height:16px;fill:currentColor}
+.social:hover{background:#000;color:#c6f400}
+.social:active{transform:translate(2px,2px);box-shadow:none}
+.social:focus-visible{outline:2px solid #7c6cf2;outline-offset:2px}
+.social::after{content:attr(data-tip);position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:#000;color:#c6f400;font-size:11px;padding:2px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.social:hover::after,.social:focus-visible::after{opacity:1}
 
 @media (max-width:768px){
   body{overflow:auto}
@@ -119,5 +128,5 @@ a{color:#1a3cff}
   .stats{grid-template-columns:repeat(2,1fr)}
   .job.band>span i{display:none}
   .job span{font-size:10px}.job em{display:none}.axis span:nth-child(even){display:none}
-  .bar{font-size:11px;padding:0 10px}.controls{display:none}
+  .bar{font-size:11px;padding:0 10px}.controls{display:none}.reach{gap:8px}.social{width:26px;height:26px}
 }
