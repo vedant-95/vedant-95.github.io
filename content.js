@@ -42,7 +42,7 @@ const WORK_HTML = `
   </div>
   <div class="chart">
     ${JOBS.map((j, i) => j.band ? `<div class="job band" data-i="${i}" style="--l:${pct(j.from)};--w:${pct(2017 + j.to - j.from)};--h:${ROWS.filter(r => r.client).length * 36}px"><span><b>${j.co}</b> ${j.years}</span></div>` : "").join("")}
-    ${ROWS.map(j => `<div class="track"><div class="job${j.to - j.from > 2 ? " inside" : j.to > 2023.5 ? " flip" : ""}${j.school ? " school" : ""}${j.now ? " on" : ""}" data-i="${JOBS.indexOf(j)}" style="--l:${pct(j.from)};--w:${pct(2017 + j.to - j.from)};--c:${j.color}"><span><b>${j.co}</b> ${j.years}${j.badge ? ` <em>${j.badge}</em>` : ""}</span></div></div>`).join("")}
+    ${ROWS.map(j => `<div class="track"><div class="job${j.to - j.from > 2 ? " inside" : j.to > 2023.5 ? " flip" : ""}${j.school ? " school" : ""}${j.now ? " on" : ""}" data-i="${JOBS.indexOf(j)}" style="--l:${pct(j.from)};--w:${pct(2017 + j.to - j.from)};--c:${j.color}"><span><b>${j.co}</b> <i class="yr">${j.years}</i>${j.badge ? ` <em>${j.badge}</em>` : ""}</span></div></div>`).join("")}
     ${JOBS.map((j, i) => j.cert ? `<a class="job cert" data-i="${i}" href="${CREDLY(j.cert)}" target="_blank" style="--l:${pct(j.at)};--dx:${j.dx}px"><img src="img/builds/claude.webp" alt="${j.co}"></a>` : "").join("")}
     <div class="axis">${[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026].map(y => `<span style="left:${pct(y + .5)}">${y}</span>`).join("")}</div>
   </div>

@@ -70,6 +70,7 @@ a{color:#0b4bd6}
 .job span{position:absolute;left:calc(100% + 8px);top:1px;white-space:nowrap;font-size:12px}
 .job.flip span{left:auto;right:calc(100% + 8px)}
 .job.inside span{left:10px;color:#fff}.job.inside em{color:#000}
+.job .yr{font-style:normal}
 .job em{font-style:normal;font-weight:700;font-size:11px;background:#e9ff3a;border:1px solid #000;padding:0 4px;margin-left:4px;display:inline-block;transform:rotate(-4deg)}
 .track{pointer-events:none}.track .job{pointer-events:auto}
 .job.school{background:repeating-linear-gradient(45deg,var(--c) 0 6px,#fff1b8 6px 12px)}
@@ -160,8 +161,9 @@ a{color:#0b4bd6}
   .preview{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .job.band>span i{display:none}
-  .job span{font-size:10px}.job em{display:none}.axis span:nth-child(even){display:none}
+  .job span{font-size:10px}.job em{font-size:9px;padding:0 3px;margin-left:3px}.axis span:nth-child(even){display:none}
   .start{font-size:17px;padding:0 12px 0 6px;margin-right:4px}
   .task{flex:0 1 auto;padding:0 6px}.task span{display:none}.task:not(:has(img)) span{display:inline;max-width:60px}
   .tray{padding:0 10px}
   }
+@media (max-width:400px){.job .yr:has(+ em){display:none}}
