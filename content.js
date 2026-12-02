@@ -1,14 +1,6 @@
 // Everything on the site lives here. To add a new thing, add an entry to FOLDERS.
 const ROLES = ["data scientist", "builder", "musician", "ex-Immortal", "trader", "human"];
 
-const STATUS = `Vedant is building ML products at <b>EXL Services</b> in the Bay Area.<br><br>
-<b>Mood:</b> writing a status message is harder than training a model.`;
-
-const REVIEWS = [
-  { name: "Name Here", role: "Director @ Company", text: "A short quote from a LinkedIn recommendation goes here." },
-  { name: "Name Here", role: "VP @ Company", text: "Another kind thing someone said about working with Vedant." }
-];
-
 const CREDLY = id => `https://www.credly.com/badges/${id}/public_url`;
 const GH = "https://github.com/vedant-95/";
 const JOBS = [

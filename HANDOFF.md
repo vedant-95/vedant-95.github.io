@@ -6,7 +6,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Where things are
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page skeleton: Bliss wallpaper, the 3 XP windows, spinning photo, desktop icons, XP taskbar (Start, open-window buttons, clock) |
+| `index.html` | Page skeleton: Bliss wallpaper, the "vedant is a" window (right), spinning photo, desktop icons, XP taskbar (Start, open-window buttons, clock) |
 | `content.js` | **All text and data.** `FOLDERS` = desktop icons and their windows. `JOBS` = work timeline. `BUILDS` = "passion projects" tiles |
 | `app.js` | Window behaviour: open/drag/stack/minimise, timeline hover, project hover previews |
 | `style.css` | All styling. Mobile layout is the `@media (max-width:768px)` block at the end |
@@ -23,7 +23,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - **Music:** upload videos to YouTube (Public or Unlisted), then embed with `<iframe src="https://www.youtube.com/embed/VIDEO_ID">` in the music folder. Don't put big videos in this repo (GitHub rejects files over 100 MB).
 
 ## Decisions already made (keep these)
-- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons in one column on the right. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
+- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons in one column on the left, window on the right. Status and reviews windows were removed on purpose. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
 - Desktop icons with `href` (LinkedIn, GitHub, Mail) open links instead of windows. Brand logos are in `img/icons/*.svg`.
 - Look is inspired by tulsi.design (retro desktop OS), but every asset is original. Don't copy her images.
 - Section icons (work, passion projects, gaming) should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
@@ -37,7 +37,6 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Still to do
 - Music: YouTube links.
 - Gaming: which game he was Immortal in, plus a tracker link or clips.
-- Reviews window: real LinkedIn recommendations (currently placeholders).
 - Financial markets: content and format are still placeholders (see the Webull notes below).
 - resume.pdf: lives at the repo root (`resume.pdf`). Replace that file to update it. Vedant chose to publish it with the phone number included.
 

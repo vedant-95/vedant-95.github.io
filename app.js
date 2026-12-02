@@ -75,9 +75,6 @@ document.getElementById("icons").innerHTML = FOLDERS.map(f => {
 }).join("");
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
-document.getElementById("status").innerHTML = STATUS;
-document.getElementById("reviews").innerHTML = REVIEWS.map(r =>
-  `<div class="review"><div class="face">${r.name[0]}</div><div><b>${r.name}</b>, <em>${r.role}</em><p>${r.text}</p></div></div>`).join("");
 document.querySelectorAll(".boxes .window").forEach(w => { setupWindow(w, { closable: false }); addTask(w, w.dataset.title); });
 
 // Every role is its own stacked <span>; only opacity changes, the text never does (avoids stale letters on iOS Safari).
