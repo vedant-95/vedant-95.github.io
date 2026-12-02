@@ -68,7 +68,7 @@ const FOLDERS = [
   { id: "work", side: "right", label: "Work", icon: "briefcase", img: "img/icons/work.webp", title: "work", width: 760,
     html: WORK_HTML },
 
-  { id: "builds", side: "left", label: "Passion projects", icon: "gear", img: "img/icons/builds.webp", title: "passion projects", width: 520,
+  { id: "builds", side: "left", label: "Passion Projects", icon: "gear", img: "img/icons/builds.webp", title: "passion projects", width: 520,
     html: BUILDS_HTML },
 
   { id: "music", side: "left", label: "Music", icon: "note", img: "img/icons/spotify.svg", title: "music",
@@ -84,7 +84,7 @@ const FOLDERS = [
       <p>A line about the grind, your main, your best moment. Clips and tracker link go here.</p>
       <p class="todo">Placeholder: which game, and any clips?</p>` },
 
-  { id: "markets", side: "left", label: "Financial markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
+  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
     html: `
       <p><b>Not a Hedge Fund</b> is my trading diary on YouTube: one short a day with that day's P&amp;L, wins and losses both.</p>
       <p><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
@@ -100,7 +100,7 @@ const FOLDERS = [
   // Link icons: open a link instead of a window.
   { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", side: "right", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
   { id: "github", label: "GitHub", img: "img/icons/github.svg", side: "right", href: "https://github.com/vedant-95" },
-  { id: "mail", label: "Mail", img: "img/icons/outlook.svg", side: "top",
+  { id: "mail", label: "Contact Me", img: "img/icons/outlook.svg", side: "top",
     href: "mailto:vedant_95@hotmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
 ];
 
