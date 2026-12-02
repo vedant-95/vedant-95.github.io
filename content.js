@@ -77,9 +77,9 @@ const FOLDERS = [
       <div class="video">your music video here</div>
             <p class="todo">Placeholder: upload the videos to YouTube (Public or Unlisted) and send me the links. They will play right here.</p>` },
 
-  { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "Gaming",
+  { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "Gaming", onOpen: "loadDota",
     html: `
-      <p><b>Dota 2.</b> Getting back into it after a few years away, and planning to start streaming.</p>
+      <div class="dota" id="dota-stats"><p class="small">Loading Dota 2 stats...</p></div>
       <p><a class="btn" href="https://www.dotabuff.com/players/88101533" target="_blank" rel="noopener">My Dotabuff profile</a></p>` },
 
   { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,

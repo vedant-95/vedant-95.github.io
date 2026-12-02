@@ -37,7 +37,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 
 ## Still to do
 - Music: YouTube links.
-- Gaming: Dota 2, Dotabuff link only for now. He is restarting and wants to stream later; no rank shown (Immortal was years ago, removed on purpose).
+- Gaming: Dota 2. Window shows live rank, all-time win rate and last-20 record from the OpenDota API (`loadDota` in app.js, player 88101533; needs his Dota "Expose Public Match Data" on) plus a Dotabuff link. Twitch/YouTube links to come when he starts streaming.
 - resume.pdf: lives at the repo root (`resume.pdf`). Replace that file to update it. Vedant chose to publish it with the phone number included.
 
 ## Webull auto-sync idea (not built)

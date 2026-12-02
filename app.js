@@ -63,6 +63,7 @@ function openFolder(f) {
     win.style.top = (40 + n * 30) + "px";
     setupWindow(win, { closable: true });
     addTask(win, f.title, f.img);
+    if (f.onOpen) window[f.onOpen]?.(win);
   }
   restore(win);
 }
@@ -81,6 +82,24 @@ const iconHTML = f => {
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
 document.getElementById("me").onclick = e => { if (!e.target.closest(".icon")) e.currentTarget.classList.toggle("open"); };
+
+// Gaming window: live Dota 2 stats from OpenDota's free public API (no key needed).
+const DOTA_ID = 88101533;
+const MEDALS = ["", "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal"];
+async function loadDota(win) {
+  const box = win.querySelector("#dota-stats");
+  const get = path => fetch(`https://api.opendota.com/api/players/${DOTA_ID}${path}`).then(r => { if (!r.ok) throw r.status; return r.json(); });
+  try {
+    const [p, wl, recent] = await Promise.all([get(""), get("/wl"), get("/recentMatches")]);
+    const t = p.rank_tier || 0, medal = t ? MEDALS[Math.floor(t / 10)] + (t % 10 && t < 80 ? " " + (t % 10) : "") : "Unranked";
+    const total = wl.win + wl.lose, rate = total ? (100 * wl.win / total).toFixed(1) : "0";
+    const rw = recent.filter(m => (m.player_slot < 128) === m.radiant_win).length;
+    box.innerHTML = `<div class="stats dota-stats">
+      <div><b>${medal}</b>current rank</div>
+      <div><b>${rate}%</b>win rate over ${total.toLocaleString()} games</div>
+      <div><b>${rw}-${recent.length - rw}</b>last ${recent.length} games</div></div>`;
+  } catch (e) { box.innerHTML = ""; }
+}
 
 // Start button: decorative for now (see START_MENU in content.js).
 const start = document.getElementById("start");
