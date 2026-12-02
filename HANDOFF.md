@@ -6,8 +6,8 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Where things are
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page skeleton: left windows, spinning photo, desktop icons, bottom bar |
-| `content.js` | **All text and data.** `FOLDERS` = desktop icons and their windows. `JOBS` = work timeline. `BUILDS` = "things I built" tiles |
+| `index.html` | Page skeleton: Bliss wallpaper, spinning photo, spinning photo, desktop icons, XP taskbar (Start, open-window buttons, clock) |
+| `content.js` | **All text and data.** `FOLDERS` = desktop icons and their windows. `JOBS` = work timeline. `BUILDS` = "passion projects" tiles |
 | `app.js` | Window behaviour: open/drag/stack/minimise, timeline hover, project hover previews |
 | `style.css` | All styling. Mobile layout is the `@media (max-width:768px)` block at the end |
 | `icons.js` | Fallback flat SVG icons (only used if a folder has no `img`) |
@@ -23,8 +23,11 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - **Music:** upload videos to YouTube (Public or Unlisted), then embed with `<iframe src="https://www.youtube.com/embed/VIDEO_ID">` in the music folder. Don't put big videos in this repo (GitHub rejects files over 100 MB).
 
 ## Decisions already made (keep these)
+- Financial markets window = his YouTube channel "Not a Hedge Fund" (@not.a.hedgefund, channel ID UCnMzS62iq4tpQ1WdRh0-AyA). It embeds the uploads playlist (`list=UU...`, the channel ID with UC swapped for UU), so new videos show up automatically. YouTube embeds only play on a real site (error 153 when opened directly or in previews).
+- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons split into two columns (`side` in `FOLDERS`): left = passion projects, music, gaming, financial markets; right = work, resume, LinkedIn, GitHub; Mail (`side: "top"`) sits right above the photo so contacting him is easy. The "vedant is a", status and reviews windows were removed on purpose. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
+- Icons with `href` (LinkedIn, GitHub, Mail) open links instead of windows. Brand logos are in `img/icons/*.svg`.
 - Look is inspired by tulsi.design (retro desktop OS), but every asset is original. Don't copy her images.
-- Icons should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
+- Section icons (work, passion projects, gaming) should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
 - Work section is written for a hiring manager: results first, numbers on top. Jobs since 2021 were all through EXL: show one dashed "EXL 2021-now" box, no "client" wording. The current role is labelled "ML platform" (the client is confidential).
 - SpoilerGuard links to the Chrome Web Store, not GitHub.
 - Phone number and visa status stay off the site.
@@ -32,11 +35,12 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - "About me" was removed on purpose.
 - The "What's This Charge?" hover video is a mock iMessage chat (`tools/previews/wtc.html`), not a real recording. Swap it in if a real one exists.
 
+## Old Versions
+- Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.
+
 ## Still to do
 - Music: YouTube links.
-- Gaming: which game he was Immortal in, plus a tracker link or clips.
-- Reviews window: real LinkedIn recommendations (currently placeholders).
-- Financial markets: content and format are still placeholders (see the Webull notes below).
+- Gaming: Dota 2. Window shows live rank, all-time win rate and last-20 record from the OpenDota API (`loadDota` in app.js, player 88101533; needs his Dota "Expose Public Match Data" on) plus a Dotabuff link. Twitch/YouTube links to come when he starts streaming.
 - resume.pdf: lives at the repo root (`resume.pdf`). Replace that file to update it. Vedant chose to publish it with the phone number included.
 
 ## Webull auto-sync idea (not built)

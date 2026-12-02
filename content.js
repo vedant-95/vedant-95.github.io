@@ -1,13 +1,4 @@
 // Everything on the site lives here. To add a new thing, add an entry to FOLDERS.
-const ROLES = ["data scientist", "builder", "musician", "ex-Immortal", "trader", "human"];
-
-const STATUS = `Vedant is building ML products at <b>EXL Services</b> in the Bay Area.<br><br>
-<b>Mood:</b> writing a status message is harder than training a model.`;
-
-const REVIEWS = [
-  { name: "Name Here", role: "Director @ Company", text: "A short quote from a LinkedIn recommendation goes here." },
-  { name: "Name Here", role: "VP @ Company", text: "Another kind thing someone said about working with Vedant." }
-];
 
 const CREDLY = id => `https://www.credly.com/badges/${id}/public_url`;
 const GH = "https://github.com/vedant-95/";
@@ -74,36 +65,51 @@ const BUILDS_HTML = `<div class="tiles">${BUILDS.map((b, i) =>
   `<a class="tile" href="${b.url}" target="_blank" data-i="${i}"><img src="${b.icon}" alt=""><span>${b.label || b.name}</span><small>${b.text}</small></a>`).join("")}</div>`;
 
 const FOLDERS = [
-  { id: "work", label: "work", icon: "briefcase", img: "img/icons/work.webp", title: "work", width: 760,
+  { id: "work", side: "right", label: "Work", icon: "briefcase", img: "img/icons/work.webp", title: "Work", width: 760,
     html: WORK_HTML },
 
-  { id: "builds", label: "things I built", icon: "gear", img: "img/icons/builds.webp", title: "things I built", width: 520,
+  { id: "builds", side: "left", label: "Passion Projects", icon: "gear", img: "img/icons/builds.webp", title: "Passion Projects", width: 520,
     html: BUILDS_HTML },
 
-  { id: "music", label: "music", icon: "note", img: "img/icons/music.webp", title: "music",
+  { id: "music", side: "left", label: "Music", icon: "note", img: "img/icons/spotify.svg", title: "Music",
     html: `
       <p>A line about the music you make and why.</p>
       <div class="video">your music video here</div>
             <p class="todo">Placeholder: upload the videos to YouTube (Public or Unlisted) and send me the links. They will play right here.</p>` },
 
-  { id: "gaming", label: "gaming", icon: "controller", img: "img/icons/gaming.webp", title: "gaming",
+  { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "Gaming", onOpen: "loadDota",
     html: `
-      <div class="rank">IMMORTAL</div>
-      <p><b>Peak rank: Immortal.</b> Top ~1% of players.</p>
-      <p>A line about the grind, your main, your best moment. Clips and tracker link go here.</p>
-      <p class="todo">Placeholder: which game, and any clips?</p>` },
+      <div class="dota" id="dota-stats"><p class="small">Loading Dota 2 stats...</p></div>
+      <p><a class="btn" href="https://www.dotabuff.com/players/88101533" target="_blank" rel="noopener">My Dotabuff profile</a></p>` },
 
-  { id: "markets", label: "financial markets", icon: "chart", img: "img/icons/markets.webp", title: "financial markets",
+  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
     html: `
-      <p>The trades I'm proud of, the ones I'm not, and what I learned.</p>
-      <table class="trades"><tr><th>ticker</th><th>side</th><th>result</th></tr>
-        <tr><td>XXXX</td><td>long</td><td class="up">+00%</td></tr>
-        <tr><td>YYYY</td><td>short</td><td class="down">-00%</td></tr></table>
-      <p class="todo">Placeholder: how do you want trades shown?</p>` },
+      <p><b>Not a Hedge Fund</b> is my investing diary on YouTube: one short a day with that day's P&amp;L, wins and losses both.</p>
+      <p><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnMzS62iq4tpQ1WdRh0-AyA" title="Not a Hedge Fund, latest videos" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
+      <p class="small">The latest day plays first, then the days before it. <a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 
-  { id: "resume", label: "resume.pdf", icon: "doc", img: "img/icons/resume.webp", title: "resume.pdf",
+  { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf",
     html: `
       <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
-      <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` }
+      <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
+
+  { id: "old", side: "corner", label: "Old Versions", img: "img/icons/folder.svg", title: "Old Versions", width: 620,
+    html: `
+      <figure class="old"><a href="img/old/v1.webp" target="_blank" rel="noopener"><img src="img/old/v1.webp" alt="Version 1 of the site: retro desktop with a lime bottom bar"></a>
+        <figcaption><b>v1</b> · Oct to Dec 2026 · the first desktop version, before the XP theme</figcaption></figure>` },
+
+  // Link icons: open a link instead of a window.
+  { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", side: "right", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
+  { id: "github", label: "GitHub", img: "img/icons/github.svg", side: "right", href: "https://github.com/vedant-95" },
+  { id: "mail", label: "Contact Me", img: "img/icons/outlook.svg", side: "top",
+    href: "mailto:vedant_95@hotmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
+];
+
+// Start menu (decorative for now). To make it work later, render these in app.js when #start is clicked.
+const START_MENU = [
+  { label: "Open everything", action: "open-all" },
+  { label: "Close all windows", action: "close-all" },
+  { label: "Resume", folder: "resume" }
 ];

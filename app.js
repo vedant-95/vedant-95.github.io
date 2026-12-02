@@ -1,26 +1,52 @@
 let z = 1000;
-const front = w => { w.style.zIndex = ++z; };
 const mobile = () => window.innerWidth <= 768;
+const desktop = document.querySelector(".desktop");
+const tasks = document.getElementById("tasks");
+const CTRL = `<div class="ctrl"><button class="min" aria-label="minimize"></button><button class="max" aria-label="maximize"></button><button class="x" aria-label="close"></button></div>`;
 
-function draggable(win) {
-  const handle = win.querySelector("header");
+// XP behaviour: the front window gets the bright title bar and a pressed taskbar button.
+function front(win) {
+  win.style.zIndex = ++z;
+  document.querySelectorAll(".window.active").forEach(w => w.classList.remove("active"));
+  document.querySelectorAll(".task.on").forEach(t => t.classList.remove("on"));
+  win.classList.add("active");
+  win._task?.classList.add("on");
+}
+function restore(win) { win.classList.remove("minimized"); front(win); }
+function minimize(win) { win.classList.add("minimized"); win.classList.remove("active"); win._task?.classList.remove("on"); }
+
+function addTask(win, title, img) {
+  const t = document.createElement("button");
+  t.className = "task";
+  t.innerHTML = (img ? `<img src="${img}" alt="">` : "") + `<span>${title}</span>`;
+  t.onclick = () => win.classList.contains("active") && !win.classList.contains("minimized") ? minimize(win) : restore(win);
+  tasks.appendChild(t);
+  win._task = t;
+}
+
+function setupWindow(win, { closable }) {
+  const head = win.querySelector("header");
+  head.insertAdjacentHTML("beforeend", CTRL);
   win.addEventListener("pointerdown", () => front(win));
-  handle.addEventListener("pointerdown", e => {
-    if (mobile() || e.target.tagName === "BUTTON") return;
+  win.querySelector(".min").onclick = () => minimize(win);
+  win.querySelector(".max").onclick = () => win.classList.toggle("maxed");
+  head.ondblclick = e => { if (!e.target.closest("button")) win.classList.toggle("maxed"); };
+  win.querySelector(".x").onclick = () => closable ? (win._task?.remove(), win.remove()) : minimize(win);
+  head.addEventListener("pointerdown", e => {
+    if (mobile() || e.target.closest("button") || win.classList.contains("maxed")) return;
     const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-    if (win.parentElement.classList.contains("left")) {          // detach from the column on first drag
+    if (win.parentElement !== desktop) {                       // detach from the column on first drag
       win.style.position = "absolute"; win.style.left = r.left + "px"; win.style.top = r.top + "px";
-      document.querySelector(".desktop").appendChild(win);
+      desktop.appendChild(win);
     }
     const move = ev => {
-      const maxY = window.innerHeight - 40 - 30;
+      const maxY = window.innerHeight - 30 - 30;
       win.style.left = Math.max(-win.offsetWidth + 60, Math.min(window.innerWidth - 60, ev.clientX - dx)) + "px";
       win.style.top = Math.max(0, Math.min(maxY, ev.clientY - dy)) + "px";
     };
     const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
     addEventListener("pointermove", move); addEventListener("pointerup", up);
   });
-  win.querySelector(".min")?.addEventListener("click", () => win.classList.toggle("minimized"));
 }
 
 let opened = 0;
@@ -29,43 +55,59 @@ function openFolder(f) {
   if (!win) {
     win = document.createElement("section");
     win.className = "window folder"; win.id = "f-" + f.id;
-    win.innerHTML = `<header style="--bar:#1a3cff"><button class="min">-</button><span>${f.title}</span><button class="x" aria-label="close">x</button></header><div class="body">${f.html}</div>`;
+    win.innerHTML = `<header><img class="ico" src="${f.img}" alt=""><span class="title">${f.title}</span></header><div class="body">${f.html}</div>`;
     const n = opened++ % 6, w = f.width || 440;
     if (f.width) win.style.width = w + "px";
-    win.querySelector(".x").onclick = () => win.remove();
-    document.querySelector(".desktop").appendChild(win);
+    desktop.appendChild(win);
     win.style.left = Math.max(10, (window.innerWidth - win.offsetWidth) / 2 + n * 30) + "px";
-    win.style.top = (60 + n * 30) + "px";
-    draggable(win);
+    win.style.top = (40 + n * 30) + "px";
+    setupWindow(win, { closable: true });
+    addTask(win, f.title, f.img);
+    if (f.onOpen) window[f.onOpen]?.(win);
   }
-  win.classList.remove("minimized");
-  front(win);
+  restore(win);
 }
 
-document.getElementById("icons").innerHTML = FOLDERS.map(f =>
-  `<button class="icon" data-id="${f.id}">${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span></button>`).join("");
-document.querySelectorAll(".icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
-
-document.getElementById("status").innerHTML = STATUS;
-document.getElementById("reviews").innerHTML = REVIEWS.map(r =>
-  `<div class="review"><div class="face">${r.name[0]}</div><div><b>${r.name}</b>, <em>${r.role}</em><p>${r.text}</p></div></div>`).join("");
-document.querySelectorAll(".left .window").forEach(draggable);
-
-// Every role is its own stacked <span>; only opacity changes, the text never does (avoids stale letters on iOS Safari).
-let ri = 0; const role = document.getElementById("role");
-role.innerHTML = ROLES.map((r, i) => `<span${i ? "" : ' class="on"'}>${r}</span>`).join("");
-const roles = role.children;
-setInterval(() => { roles[ri].classList.remove("on"); ri = (ri + 1) % roles.length; setTimeout(() => roles[ri].classList.add("on"), 300); }, 2200);
-
-document.getElementById("me").onclick = e => e.currentTarget.classList.toggle("open");
-document.getElementById("open-all").onclick = () => FOLDERS.forEach(openFolder);
-document.getElementById("tidy").onclick = () => { document.querySelectorAll(".folder").forEach(w => w.remove()); opened = 0; };
-
-const skies = ["day", "sunset", "night"], labels = { day: "sunset mode", sunset: "night mode", night: "day mode" };
-document.getElementById("sky-btn").onclick = e => {
-  const next = skies[(skies.indexOf(document.body.className) + 1) % skies.length];
-  document.body.className = next; e.target.textContent = labels[next];
+const link = (f, cls, inner) => {
+  const ext = f.href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+  return `<a class="${cls}" href="${f.href}"${ext}>${inner}</a>`;
 };
+const iconHTML = f => {
+  const inner = `${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span>`;
+  return f.href ? link(f, "icon", inner) : `<button class="icon" data-id="${f.id}">${inner}</button>`;
+};
+// side: "left" / "right" = desktop columns, "top" = above the photo, "corner" = bottom-right.
+["left", "right", "top", "corner"].forEach(side =>
+  document.getElementById("icons-" + side).innerHTML = FOLDERS.filter(f => f.side === side).map(iconHTML).join(""));
+document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
+
+document.getElementById("me").onclick = e => { if (!e.target.closest(".icon")) e.currentTarget.classList.toggle("open"); };
+
+// Gaming window: live Dota 2 stats from OpenDota's free public API (no key needed).
+const DOTA_ID = 88101533;
+const MEDALS = ["", "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal"];
+async function loadDota(win) {
+  const box = win.querySelector("#dota-stats");
+  const get = path => fetch(`https://api.opendota.com/api/players/${DOTA_ID}${path}`).then(r => { if (!r.ok) throw r.status; return r.json(); });
+  try {
+    const [p, wl, recent] = await Promise.all([get(""), get("/wl"), get("/recentMatches")]);
+    const t = p.rank_tier || 0, medal = t ? MEDALS[Math.floor(t / 10)] + (t % 10 && t < 80 ? " " + (t % 10) : "") : "Unranked";
+    const total = wl.win + wl.lose, rate = total ? (100 * wl.win / total).toFixed(1) : "0";
+    const rw = recent.filter(m => (m.player_slot < 128) === m.radiant_win).length;
+    box.innerHTML = `<div class="stats dota-stats">
+      <div><b>${medal}</b>current rank</div>
+      <div><b>${rate}%</b>win rate over ${total.toLocaleString()} games</div>
+      <div><b>${rw}-${recent.length - rw}</b>last ${recent.length} games</div></div>`;
+  } catch (e) { box.innerHTML = ""; }
+}
+
+// Start button: decorative for now (see START_MENU in content.js).
+const start = document.getElementById("start");
+start.onclick = () => { start.classList.add("down"); setTimeout(() => start.classList.remove("down"), 180); };
+
+const clock = document.getElementById("clock");
+const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+tick(); setInterval(tick, 10000);
 
 function showJob(job) {
   const body = job.closest(".body");

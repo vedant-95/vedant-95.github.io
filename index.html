@@ -4,45 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vedant Kshirsagar</title>
-<meta name="description" content="Vedant Kshirsagar: data scientist, builder, musician, ex-Immortal gamer, trader.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Vedant Kshirsagar: data scientist, builder, musician, gamer, trader.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="day">
-<div class="sky"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+<body>
+<div class="wallpaper" aria-hidden="true"></div>
 
 <main class="desktop">
-  <div class="left">
-    <section class="window" id="w-intro">
-      <header style="--bar:#7c6cf2"><span>vedant is a</span></header>
-      <div class="body intro"><div class="big" id="role">data scientist</div></div>
-    </section>
-    <section class="window" id="w-status">
-      <header style="--bar:#2f8f1f"><button class="min">-</button><span>status</span></header>
-      <div class="body" id="status"></div>
-    </section>
-    <section class="window" id="w-reviews">
-      <header style="--bar:#111"><button class="min">-</button><span>★★★★★ reviews ★★★★★</span></header>
-      <div class="body reviews" id="reviews"></div>
-    </section>
-  </div>
-
   <div class="me" id="me">
+    <div class="icons top" id="icons-top"></div>
     <img class="spin" src="img/vedant-3d.webp" alt="Vedant Kshirsagar, spinning 3D scan">
     <div class="hello"><b>Hi! I'm Vedant :)</b><br>This site is everything about me: work, side projects, music, games, markets and the rest. Open the icons to look around, and drag the windows wherever you like.</div>
   </div>
 
-  <nav class="icons" id="icons"></nav>
+  <nav class="icons left" id="icons-left"></nav>
+  <nav class="icons right" id="icons-right"></nav>
+  <nav class="icons corner" id="icons-corner"></nav>
 </main>
 
-<footer class="bar">
-  <div class="reach"><span>Reach Vedant</span>
-    <a class="social" href="https://www.linkedin.com/in/vedant-kshirsagar/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-    <a class="social" href="https://github.com/vedant-95" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
-    <a class="social" href="mailto:vedantkjobs@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm.4 2L12 12.6 21.6 6H2.4zM2 8.3V18h20V8.3l-10 6.9L2 8.3z"/></svg></a>
-  </div>
-  <div class="controls"><button id="open-all">open everything</button><button id="tidy">close all</button><button id="sky-btn">sunset mode</button></div>
+<footer class="taskbar">
+  <button class="start" id="start" aria-label="Start"><img src="img/winflag.svg" alt=""><span>start</span></button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray"><time id="clock"></time></div>
 </footer>
 
 <script src="content.js"></script>
