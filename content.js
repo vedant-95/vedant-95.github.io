@@ -84,13 +84,12 @@ const FOLDERS = [
       <p>A line about the grind, your main, your best moment. Clips and tracker link go here.</p>
       <p class="todo">Placeholder: which game, and any clips?</p>` },
 
-  { id: "markets", side: "left", label: "Financial markets", icon: "chart", img: "img/icons/robinhood.svg", title: "financial markets",
+  { id: "markets", side: "left", label: "Financial markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
     html: `
-      <p>The trades I'm proud of, the ones I'm not, and what I learned.</p>
-      <table class="trades"><tr><th>ticker</th><th>side</th><th>result</th></tr>
-        <tr><td>XXXX</td><td>long</td><td class="up">+00%</td></tr>
-        <tr><td>YYYY</td><td>short</td><td class="down">-00%</td></tr></table>
-      <p class="todo">Placeholder: how do you want trades shown?</p>` },
+      <p><b>Not a Hedge Fund</b> is my trading diary on YouTube: one short a day with that day's P&amp;L, wins and losses both.</p>
+      <p><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnMzS62iq4tpQ1WdRh0-AyA" title="Not a Hedge Fund, latest videos" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
+      <p class="small">The latest day plays first. Use the playlist button in the player to pick another.</p>` },
 
 
   { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "resume.pdf",

@@ -23,6 +23,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - **Music:** upload videos to YouTube (Public or Unlisted), then embed with `<iframe src="https://www.youtube.com/embed/VIDEO_ID">` in the music folder. Don't put big videos in this repo (GitHub rejects files over 100 MB).
 
 ## Decisions already made (keep these)
+- Financial markets window = his YouTube channel "Not a Hedge Fund" (@not.a.hedgefund, channel ID UCnMzS62iq4tpQ1WdRh0-AyA). It embeds the uploads playlist (`list=UU...`, the channel ID with UC swapped for UU), so new videos show up automatically. YouTube embeds only play on a real site (error 153 when opened directly or in previews).
 - Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons split into two columns (`side` in `FOLDERS`): left = passion projects, music, gaming, financial markets; right = work, resume, LinkedIn, GitHub; Mail (`side: "top"`) sits right above the photo so contacting him is easy. The "vedant is a", status and reviews windows were removed on purpose. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
 - Icons with `href` (LinkedIn, GitHub, Mail) open links instead of windows. Brand logos are in `img/icons/*.svg`.
 - Look is inspired by tulsi.design (retro desktop OS), but every asset is original. Don't copy her images.
@@ -37,7 +38,6 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Still to do
 - Music: YouTube links.
 - Gaming: which game he was Immortal in, plus a tracker link or clips.
-- Financial markets: content and format are still placeholders (see the Webull notes below).
 - resume.pdf: lives at the repo root (`resume.pdf`). Replace that file to update it. Vedant chose to publish it with the phone number included.
 
 ## Webull auto-sync idea (not built)
