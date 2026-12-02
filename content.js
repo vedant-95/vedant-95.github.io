@@ -79,10 +79,8 @@ const FOLDERS = [
 
   { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "Gaming",
     html: `
-      <div class="rank">IMMORTAL</div>
-      <p><b>Peak rank: Immortal.</b> Top ~1% of players.</p>
-      <p>A line about the grind, your main, your best moment. Clips and tracker link go here.</p>
-      <p class="todo">Placeholder: which game, and any clips?</p>` },
+      <p><b>Dota 2.</b> Getting back into it after a few years away, and planning to start streaming.</p>
+      <p><a class="btn" href="https://www.dotabuff.com/players/88101533" target="_blank" rel="noopener">My Dotabuff profile</a></p>` },
 
   { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
     html: `
