@@ -35,6 +35,9 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - "About me" was removed on purpose.
 - The "What's This Charge?" hover video is a mock iMessage chat (`tools/previews/wtc.html`), not a real recording. Swap it in if a real one exists.
 
+## Old Versions
+- Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.
+
 ## Still to do
 - Music: YouTube links.
 - Gaming: Dota 2. Window shows live rank, all-time win rate and last-20 record from the OpenDota API (`loadDota` in app.js, player 88101533; needs his Dota "Expose Public Match Data" on) plus a Dotabuff link. Twitch/YouTube links to come when he starts streaming.

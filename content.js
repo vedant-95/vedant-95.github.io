@@ -95,6 +95,11 @@ const FOLDERS = [
       <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
       <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
 
+  { id: "old", side: "corner", label: "Old Versions", img: "img/icons/folder.svg", title: "Old Versions", width: 620,
+    html: `
+      <figure class="old"><a href="img/old/v1.webp" target="_blank" rel="noopener"><img src="img/old/v1.webp" alt="Version 1 of the site: retro desktop with a lime bottom bar"></a>
+        <figcaption><b>v1</b> · Oct to Dec 2026 · the first desktop version, before the XP theme</figcaption></figure>` },
+
   // Link icons: open a link instead of a window.
   { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", side: "right", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
   { id: "github", label: "GitHub", img: "img/icons/github.svg", side: "right", href: "https://github.com/vedant-95" },

@@ -76,8 +76,8 @@ const iconHTML = f => {
   const inner = `${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span>`;
   return f.href ? link(f, "icon", inner) : `<button class="icon" data-id="${f.id}">${inner}</button>`;
 };
-// side: "left" / "right" = desktop columns, "top" = above the photo.
-["left", "right", "top"].forEach(side =>
+// side: "left" / "right" = desktop columns, "top" = above the photo, "corner" = bottom-right.
+["left", "right", "top", "corner"].forEach(side =>
   document.getElementById("icons-" + side).innerHTML = FOLDERS.filter(f => f.side === side).map(iconHTML).join(""));
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
