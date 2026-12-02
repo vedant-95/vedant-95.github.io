@@ -6,8 +6,8 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Where things are
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page skeleton: left windows, spinning photo, desktop icons, bottom bar |
-| `content.js` | **All text and data.** `FOLDERS` = desktop icons and their windows. `JOBS` = work timeline. `BUILDS` = "things I built" tiles |
+| `index.html` | Page skeleton: Bliss wallpaper, the 3 XP windows, spinning photo, desktop icons, XP taskbar (Start, open-window buttons, clock) |
+| `content.js` | **All text and data.** `FOLDERS` = desktop icons and their windows. `JOBS` = work timeline. `BUILDS` = "passion projects" tiles |
 | `app.js` | Window behaviour: open/drag/stack/minimise, timeline hover, project hover previews |
 | `style.css` | All styling. Mobile layout is the `@media (max-width:768px)` block at the end |
 | `icons.js` | Fallback flat SVG icons (only used if a folder has no `img`) |
@@ -23,8 +23,10 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - **Music:** upload videos to YouTube (Public or Unlisted), then embed with `<iframe src="https://www.youtube.com/embed/VIDEO_ID">` in the music folder. Don't put big videos in this repo (GitHub rejects files over 100 MB).
 
 ## Decisions already made (keep these)
+- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons in one column on the right. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
+- Desktop icons with `href` (LinkedIn, GitHub, Mail) open links instead of windows. Brand logos are in `img/icons/*.svg`.
 - Look is inspired by tulsi.design (retro desktop OS), but every asset is original. Don't copy her images.
-- Icons should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
+- Section icons (work, passion projects, gaming) should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
 - Work section is written for a hiring manager: results first, numbers on top. Jobs since 2021 were all through EXL: show one dashed "EXL 2021-now" box, no "client" wording. The current role is labelled "ML platform" (the client is confidential).
 - SpoilerGuard links to the Chrome Web Store, not GitHub.
 - Phone number and visa status stay off the site.

@@ -1,47 +1,70 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font:13px/1.5 "Space Mono",ui-monospace,monospace;color:#111;overflow:hidden}
-a{color:#1a3cff}
-.sky{position:fixed;inset:0;z-index:-1;transition:background 1s;overflow:hidden}
-.day .sky{background:linear-gradient(180deg,#0a7be8 0%,#2a9cf6 55%,#9fd3ff 100%)}
-.sunset .sky{background:linear-gradient(180deg,#3b2a7a 0%,#d4558a 50%,#ffb36b 100%)}
-.night .sky{background:linear-gradient(180deg,#02041a 0%,#0d1a4a 60%,#28306b 100%)}
-.sky i{position:absolute;border-radius:50%;filter:blur(28px);background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.95),rgba(235,225,255,.6) 45%,rgba(255,255,255,0) 70%);transition:opacity 1s}
-.night .sky i{opacity:.12}.sunset .sky i{opacity:.55}
-.c1{width:560px;height:420px;left:-140px;top:-80px}.c2{width:700px;height:520px;left:-200px;bottom:-160px}
-.c3{width:420px;height:300px;left:42%;top:-140px}.c4{width:520px;height:380px;right:-160px;bottom:-60px}.c5{width:300px;height:220px;right:26%;top:30%}
-.night .sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 45%,#fff,transparent);background-size:400px 400px}
+body{font:12px/1.5 Tahoma,Verdana,"Segoe UI",sans-serif;color:#111;overflow:hidden;background:#3a6ea5}
+a{color:#0b4bd6}
 
-.desktop{position:fixed;inset:0 0 40px 0}
-.left{position:absolute;left:20px;top:20px;width:300px;display:flex;flex-direction:column;gap:20px}
-.window{background:#fff;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.35);width:300px}
-.window header{background:var(--bar,#7c6cf2);color:#fff;font-weight:700;text-align:center;padding:4px 30px;position:relative;cursor:grab;user-select:none}
+/* Wallpaper: img/bliss.jpg, with a Bliss-like gradient as a fallback while it loads. */
+.wallpaper{position:fixed;inset:0;z-index:-1;
+  background:url(img/bliss.jpg) center 35%/cover no-repeat,
+    radial-gradient(140% 60% at 30% 100%,#5c9e2c 0 45%,transparent 46%),
+    radial-gradient(120% 55% at 80% 105%,#4a8d22 0 45%,transparent 46%),
+    linear-gradient(180deg,#245fd0 0%,#4f8ef0 35%,#a9cdf5 62%,#7db446 63%,#3f7e1c 100%)}
+
+.desktop{position:fixed;inset:0 0 30px 0}
+.boxes{position:absolute;left:20px;top:20px;width:300px;display:flex;flex-direction:column;gap:16px}
+
+/* XP window chrome */
+.window{width:300px;background:#0831d9;border:1px solid #0831d9;border-radius:8px 8px 0 0;padding:0 3px 3px;box-shadow:2px 4px 12px rgba(0,0,40,.35)}
+.window header{display:flex;align-items:center;gap:5px;height:28px;padding:0 3px 0 6px;margin:0 -3px;border-radius:7px 7px 0 0;color:#fff;font:700 13px/1 "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;cursor:grab;user-select:none;
+  background:linear-gradient(180deg,#7697e7 0%,#7e9ee3 3%,#94afe8 6%,#97b4e9 8%,#82a5e4 14%,#7c9fe2 17%,#7996de 25%,#7b99e1 56%,#82a9e9 81%,#80a5e7 89%,#7b96e1 94%,#7a93df 97%,#abbae3 100%)}
+.window.active header{background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7 100%)}
+.window:not(.active){background:#7b96e1;border-color:#7b96e1}
 .window header:active{cursor:grabbing}
-.window header button{position:absolute;top:2px;background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 8px}
-.window header .min{left:4px}.window header .x{right:4px}
-.window .body{padding:10px 12px;max-height:460px;overflow:auto}
-.window.minimized .body{display:none}
-.intro{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 20%,#ffe0f4 0 18%,transparent 19%),radial-gradient(circle at 88% 80%,#d8f7c8 0 20%,transparent 21%),radial-gradient(circle at 85% 15%,#d9e6ff 0 16%,transparent 17%),#fafafe}
-.big{width:100%;display:grid;place-items:center;font-size:32px;font-weight:700;color:#7c6cf2;letter-spacing:.06em;text-align:center;line-height:1.1}
+.window header .ico{width:16px;height:16px;object-fit:contain}
+.window header .title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl{display:flex;gap:2px}
+.ctrl button{position:relative;width:21px;height:21px;padding:0;border:1px solid #fff;border-radius:3px;cursor:pointer;
+  background:radial-gradient(circle at 90% 90%,#0054e9 0%,#2263d5 55%,#4479e4 70%,#a3bbec 90%,#fff 100%)}
+.ctrl button:hover{filter:brightness(1.12)}
+.ctrl button:active{filter:brightness(.85)}
+.ctrl .x{background:radial-gradient(circle at 90% 90%,#cc4600 0%,#dc6527 55%,#cd7546 70%,#ffccb2 90%,#fff 100%)}
+.ctrl .min::after{content:"";position:absolute;left:4px;bottom:4px;width:7px;height:3px;background:#fff}
+.ctrl .max::after{content:"";position:absolute;left:4px;top:4px;width:9px;height:9px;border:1px solid #fff;border-top-width:3px}
+.ctrl .x::before,.ctrl .x::after{content:"";position:absolute;left:9px;top:3px;width:2px;height:13px;background:#fff;transform:rotate(45deg)}
+.ctrl .x::after{transform:rotate(-45deg)}
+.window:not(.active) .ctrl button{opacity:.75}
+.boxes .ctrl .max{opacity:.5;pointer-events:none}
+.window .body{background:#fff;border:1px solid #919b9c;padding:10px 12px;max-height:460px;overflow:auto}
+.window.minimized{display:none!important}
+.window.maxed{position:fixed!important;left:0!important;top:0!important;right:0;bottom:30px;width:auto!important;border-radius:0;z-index:50000!important;display:flex;flex-direction:column}
+.window.maxed header{border-radius:0}
+.window.maxed .body{flex:1;max-height:none}
+
+.intro{height:140px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff 0%,#eef3fd 100%)}
+.big{width:100%;display:grid;place-items:center;font:700 30px/1.1 "Trebuchet MS",Tahoma,sans-serif;color:#0a3fc4;letter-spacing:.02em;text-align:center}
 .big span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;will-change:opacity;transform:translateZ(0)}
 .big span.on{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 .reviews{max-height:260px}
 .review{display:flex;gap:10px;margin-bottom:14px}
-.review .face{flex:none;width:40px;height:40px;border:1px solid #000;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:700}
-.review p{margin:2px 0 0;color:#1a3cff}
+.review .face{flex:none;width:40px;height:40px;border:1px solid #7f9db9;border-radius:4px;background:linear-gradient(#fff,#d6e2fb);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a3fc4}
+.review p{margin:2px 0 0;color:#0b4bd6}
 
-.icons{position:absolute;right:16px;top:16px;display:grid;grid-template-columns:repeat(2,100px);gap:14px 6px}
-.icon{background:none;border:0;cursor:pointer;color:#fff;font:inherit;text-align:center;padding:4px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.icon svg{width:70px;height:70px;display:block;margin:0 auto 4px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));transition:transform .15s}
-.icon img{width:78px;height:78px;display:block;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,30,.28));transition:transform .15s}
-.icon:hover svg,.icon:hover img{transform:translateY(-3px) scale(1.06)}
-.icon:hover span,.icon:focus span{background:#1a3cff}
+/* Desktop icons: one straight column, wrapping into a second column only on short screens */
+.icons{position:absolute;right:10px;top:10px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:6px}
+.icon{width:86px;background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-size:12px;line-height:1.25;text-align:center;text-decoration:none;padding:3px 2px;text-shadow:1px 1px 2px #000,0 0 3px rgba(0,0,0,.6)}
+.icon svg,.icon img{width:48px;height:48px;display:block;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+.icon span{padding:0 2px}
+.icon:hover img,.icon:hover svg{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35)) brightness(1.08)}
+.icon:focus{outline:none}
+.icon:focus img,.icon:focus svg{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35)) sepia(1) hue-rotate(180deg) saturate(3) brightness(.8)}
+.icon:focus span{background:#0b61ff;text-shadow:none;outline:1px dotted #fff}
 
 .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
-.blob{width:260px;height:320px;margin:0 auto;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:linear-gradient(160deg,#e9f76b,#9ccf2a);border:3px solid #1a1aa0;display:flex;align-items:center;justify-content:center;color:#2a3a00;cursor:pointer;animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}
 .spin{display:block;width:300px;height:auto;margin:0 auto;cursor:pointer}
-.hello{display:none;position:absolute;left:50%;top:100%;transform:translateX(-50%);width:340px;margin-top:14px;background:#fff;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:12px;text-align:left}
+/* XP balloon tooltip */
+.hello{display:none;position:absolute;left:50%;top:100%;transform:translateX(-50%);width:340px;margin-top:14px;background:#ffffe1;border:1px solid #000;border-radius:8px;box-shadow:2px 3px 6px rgba(0,0,0,.35);padding:10px 12px;text-align:left}
+.hello::before{content:"";position:absolute;left:50%;top:-10px;margin-left:-8px;border:9px solid transparent;border-top:0;border-bottom:10px solid #000}
+.hello::after{content:"";position:absolute;left:50%;top:-8px;margin-left:-7px;border:8px solid transparent;border-top:0;border-bottom:9px solid #ffffe1}
 .me:hover .hello,.me.open .hello{display:block}
 
 .folder{position:absolute;width:440px}
@@ -97,38 +120,46 @@ a{color:#1a3cff}
 .trades{width:100%;border-collapse:collapse}.trades td,.trades th{border:1px solid #000;padding:4px 6px;text-align:left}
 .up{color:#1c8a1c}.down{color:#d12a2a}
 .todo{background:#fff6c2;border:1px dashed #b89a00;padding:4px 8px;font-size:11px}
-.btn{display:inline-block;border:1px solid #000;padding:4px 10px;background:#c6f400;color:#000;text-decoration:none}
+.btn{display:inline-block;border:1px solid #003c74;border-radius:3px;padding:4px 12px;background:linear-gradient(180deg,#fff 0%,#ece9d8 100%);color:#000;text-decoration:none;box-shadow:inset -1px -1px #d6d0c5}
+.btn:hover{box-shadow:inset 0 0 0 2px #f9b74a}
 
-.bar{position:fixed;left:0;right:0;bottom:0;height:40px;background:#c6f400;border-top:1px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99999}
-.controls button{font:inherit;background:none;border:1px solid #000;padding:3px 12px;margin-left:14px;cursor:pointer;box-shadow:2px 2px 0 #000}
-.controls button:active{transform:translate(2px,2px);box-shadow:none}
-.reach{display:flex;align-items:center;gap:10px}
-.reach span{margin-right:4px}
-.social{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #000;background:#fff;color:#000;box-shadow:2px 2px 0 #000;transition:background .12s,color .12s}
-.social svg{width:16px;height:16px;fill:currentColor}
-.social:hover{background:#000;color:#c6f400}
-.social:active{transform:translate(2px,2px);box-shadow:none}
-.social:focus-visible{outline:2px solid #7c6cf2;outline-offset:2px}
-.social::after{content:attr(data-tip);position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:#000;color:#c6f400;font-size:11px;padding:2px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
-.social:hover::after,.social:focus-visible::after{opacity:1}
+
+/* Taskbar */
+.taskbar{position:fixed;left:0;right:0;bottom:0;height:30px;display:flex;align-items:stretch;z-index:99999;font:11px Tahoma,Verdana,sans-serif;
+  background:linear-gradient(180deg,#1f2f86 0,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
+.start{display:flex;align-items:center;gap:4px;padding:0 18px 0 8px;margin-right:10px;border:0;border-radius:0 10px 10px 0;cursor:pointer;color:#fff;font:italic 700 19px/1 "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 2px #1b4110;
+  background:linear-gradient(180deg,#3c9f3c 0%,#7ad37a 6%,#4cb64c 14%,#3aa33a 50%,#2f8f2f 88%,#2a7d2a 100%);box-shadow:inset -2px 0 4px rgba(0,0,0,.25),2px 0 3px rgba(0,0,0,.3)}
+.start img{width:22px;height:22px;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.4))}
+.start span{padding-right:2px}
+.start:hover{filter:brightness(1.08)}
+.start.down,.start:active{filter:brightness(.85)}
+.tasks{flex:1;display:flex;align-items:center;gap:3px;min-width:0;padding:0 4px}
+.task{flex:0 1 160px;min-width:0;height:22px;display:flex;align-items:center;gap:5px;padding:0 8px;border:0;border-radius:3px;color:#fff;font:inherit;cursor:pointer;text-align:left;
+  background:#3c81f3;box-shadow:inset -1px -1px rgba(0,0,0,.3),inset 1px 1px rgba(255,255,255,.3)}
+.task img{width:16px;height:16px;object-fit:contain;flex:none}
+.task span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task:hover{background:#5395ff}
+.task.on{background:#1e52b7;box-shadow:inset 1px 1px 2px rgba(0,0,0,.5)}
+.tray{display:flex;align-items:center;padding:0 14px;color:#fff;border-left:1px solid #1042af;box-shadow:inset 1px 0 1px #18bbff;
+  background:linear-gradient(180deg,#0c59b9 1%,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9 100%)}
 
 @media (max-width:768px){
   html,body{height:auto}body{overflow:visible}
-  .desktop{position:static;padding:16px 16px 70px;display:flex;flex-direction:column;gap:18px}
-  .left,.icons,.me{position:static;transform:none;width:auto}
-  .left{order:3}.window{width:100%}
-  .icons{order:1;grid-template-columns:repeat(4,1fr);gap:8px}
-  .icon svg{width:52px;height:52px}
-  .icon span{background:rgba(10,20,80,.45);padding:0 4px;border-radius:3px;font-size:11px}
-  .me{order:2;margin-top:30px}.spin{width:230px}
-  .hello{display:block;position:static;transform:none;width:auto;margin-top:14px}
-  .folder{position:fixed!important;left:8px!important;right:8px;top:8px!important;width:auto}
-  .folder .body{max-height:calc(100vh - 110px)}
-  .folder{width:auto!important}
+  .desktop{position:static;padding:16px 16px 50px;display:flex;flex-direction:column;gap:18px}
+  .boxes,.icons,.me{position:static;transform:none;width:auto}
+  .boxes{order:3}.window{width:100%}
+  .icons{order:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;justify-items:center}
+  .icon{width:auto}
+  .me{order:2;margin-top:10px}.spin{width:230px}
+  .hello{display:block;position:relative;left:auto;transform:none;width:auto;margin-top:16px}
+  .folder{position:fixed!important;left:6px!important;right:6px;top:6px!important;width:auto!important}
+  .folder .body{max-height:calc(100vh - 90px)}
   .tiles{grid-template-columns:repeat(2,1fr)}.tile small{display:block;font-size:11px;color:#555;line-height:1.35}
   .preview{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .job.band>span i{display:none}
   .job span{font-size:10px}.job em{display:none}.axis span:nth-child(even){display:none}
-  .bar{font-size:11px;padding:0 10px}.controls{display:none}.reach{gap:8px}.social{width:26px;height:26px}
+  .start{font-size:17px;padding:0 12px 0 6px;margin-right:4px}
+  .task{flex:0 1 auto;padding:0 6px}.task span{display:none}.task:not(:has(img)) span{display:inline;max-width:60px}
+  .tray{padding:0 10px}
 }
