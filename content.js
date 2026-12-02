@@ -111,7 +111,7 @@ const FOLDERS = [
   { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
   { id: "github", label: "GitHub", img: "img/icons/github.svg", href: "https://github.com/vedant-95" },
   { id: "mail", label: "Mail", img: "img/icons/outlook.svg",
-    href: "mailto:vedantkjobs@gmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
+    href: "mailto:vedant_95@hotmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
 ];
 
 // Start menu (decorative for now). To make it work later, render these in app.js when #start is clicked.
