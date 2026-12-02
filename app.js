@@ -67,21 +67,16 @@ function openFolder(f) {
   restore(win);
 }
 
-document.getElementById("icons").innerHTML = FOLDERS.map(f => {
-  const inner = `${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span>`;
-  if (!f.href) return `<button class="icon" data-id="${f.id}">${inner}</button>`;
+const link = (f, cls, inner) => {
   const ext = f.href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
-  return `<a class="icon" href="${f.href}"${ext}>${inner}</a>`;
+  return `<a class="${cls}" href="${f.href}"${ext} aria-label="${f.label}" title="${f.label}">${inner}</a>`;
+};
+document.getElementById("icons").innerHTML = FOLDERS.filter(f => !f.pinned).map(f => {
+  const inner = `${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span>`;
+  return f.href ? link(f, "icon", inner) : `<button class="icon" data-id="${f.id}">${inner}</button>`;
 }).join("");
+document.getElementById("quick").innerHTML = FOLDERS.filter(f => f.pinned).map(f => link(f, "pin", `<img src="${f.img}" alt="">`)).join("");
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
-
-document.querySelectorAll(".boxes .window").forEach(w => { setupWindow(w, { closable: false }); addTask(w, w.dataset.title); });
-
-// Every role is its own stacked <span>; only opacity changes, the text never does (avoids stale letters on iOS Safari).
-let ri = 0; const role = document.getElementById("role");
-role.innerHTML = ROLES.map((r, i) => `<span${i ? "" : ' class="on"'}>${r}</span>`).join("");
-const roles = role.children;
-setInterval(() => { roles[ri].classList.remove("on"); ri = (ri + 1) % roles.length; setTimeout(() => roles[ri].classList.add("on"), 300); }, 2200);
 
 document.getElementById("me").onclick = e => e.currentTarget.classList.toggle("open");
 
@@ -135,4 +130,3 @@ document.addEventListener("mouseout", e => {
   const tile = e.target.closest(".tile");
   if (tile && !tile.contains(e.relatedTarget)) preview.classList.remove("on");
 });
-front(document.getElementById("w-intro"));

@@ -1,5 +1,4 @@
 // Everything on the site lives here. To add a new thing, add an entry to FOLDERS.
-const ROLES = ["data scientist", "builder", "musician", "ex-Immortal", "trader", "human"];
 
 const CREDLY = id => `https://www.credly.com/badges/${id}/public_url`;
 const GH = "https://github.com/vedant-95/";
@@ -99,10 +98,10 @@ const FOLDERS = [
       <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
       <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
 
-  // Shortcut icons: open a link instead of a window.
-  { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
-  { id: "github", label: "GitHub", img: "img/icons/github.svg", href: "https://github.com/vedant-95" },
-  { id: "mail", label: "Mail", img: "img/icons/outlook.svg",
+  // Pinned to the taskbar (quick launch): open a link instead of a window.
+  { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", pinned: true, href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
+  { id: "github", label: "GitHub", img: "img/icons/github.svg", pinned: true, href: "https://github.com/vedant-95" },
+  { id: "mail", label: "Mail", img: "img/icons/outlook.svg", pinned: true,
     href: "mailto:vedant_95@hotmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
 ];
 
