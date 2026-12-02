@@ -65,26 +65,26 @@ const BUILDS_HTML = `<div class="tiles">${BUILDS.map((b, i) =>
   `<a class="tile" href="${b.url}" target="_blank" data-i="${i}"><img src="${b.icon}" alt=""><span>${b.label || b.name}</span><small>${b.text}</small></a>`).join("")}</div>`;
 
 const FOLDERS = [
-  { id: "work", label: "work", icon: "briefcase", img: "img/icons/work.webp", title: "work", width: 760,
+  { id: "work", side: "right", label: "work", icon: "briefcase", img: "img/icons/work.webp", title: "work", width: 760,
     html: WORK_HTML },
 
-  { id: "builds", label: "passion projects", icon: "gear", img: "img/icons/builds.webp", title: "passion projects", width: 520,
+  { id: "builds", side: "left", label: "passion projects", icon: "gear", img: "img/icons/builds.webp", title: "passion projects", width: 520,
     html: BUILDS_HTML },
 
-  { id: "music", label: "music", icon: "note", img: "img/icons/spotify.svg", title: "music",
+  { id: "music", side: "left", label: "music", icon: "note", img: "img/icons/spotify.svg", title: "music",
     html: `
       <p>A line about the music you make and why.</p>
       <div class="video">your music video here</div>
             <p class="todo">Placeholder: upload the videos to YouTube (Public or Unlisted) and send me the links. They will play right here.</p>` },
 
-  { id: "gaming", label: "gaming", icon: "controller", img: "img/icons/gaming.webp", title: "gaming",
+  { id: "gaming", side: "left", label: "gaming", icon: "controller", img: "img/icons/gaming.webp", title: "gaming",
     html: `
       <div class="rank">IMMORTAL</div>
       <p><b>Peak rank: Immortal.</b> Top ~1% of players.</p>
       <p>A line about the grind, your main, your best moment. Clips and tracker link go here.</p>
       <p class="todo">Placeholder: which game, and any clips?</p>` },
 
-  { id: "markets", label: "financial markets", icon: "chart", img: "img/icons/robinhood.svg", title: "financial markets",
+  { id: "markets", side: "left", label: "financial markets", icon: "chart", img: "img/icons/robinhood.svg", title: "financial markets",
     html: `
       <p>The trades I'm proud of, the ones I'm not, and what I learned.</p>
       <table class="trades"><tr><th>ticker</th><th>side</th><th>result</th></tr>
@@ -93,15 +93,15 @@ const FOLDERS = [
       <p class="todo">Placeholder: how do you want trades shown?</p>` },
 
 
-  { id: "resume", label: "resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "resume.pdf",
+  { id: "resume", side: "right", label: "resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "resume.pdf",
     html: `
       <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
       <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
 
-  // Pinned to the taskbar (quick launch): open a link instead of a window.
-  { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", pinned: true, href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
-  { id: "github", label: "GitHub", img: "img/icons/github.svg", pinned: true, href: "https://github.com/vedant-95" },
-  { id: "mail", label: "Mail", img: "img/icons/outlook.svg", pinned: true,
+  // Link icons: open a link instead of a window.
+  { id: "linkedin", label: "LinkedIn", img: "img/icons/linkedin.svg", side: "right", href: "https://www.linkedin.com/in/vedant-kshirsagar/" },
+  { id: "github", label: "GitHub", img: "img/icons/github.svg", side: "right", href: "https://github.com/vedant-95" },
+  { id: "mail", label: "Mail", img: "img/icons/outlook.svg", side: "top",
     href: "mailto:vedant_95@hotmail.com?body=" + encodeURIComponent("Hey Vedant, found your cool website and wanted to reach out about...") }
 ];
 

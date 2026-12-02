@@ -40,7 +40,10 @@ a{color:#0b4bd6}
 
 
 /* Desktop icons: one straight column, wrapping into a second column only on short screens */
-.icons{position:absolute;left:10px;top:10px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.icons{position:absolute;top:10px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.icons.left{left:10px}
+.icons.right{right:10px;flex-wrap:wrap-reverse}
+.icons.top{position:static;flex-direction:row;justify-content:center;align-content:center;margin-bottom:4px}
 .icon{width:86px;background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-size:12px;line-height:1.25;text-align:center;text-decoration:none;padding:3px 2px;text-shadow:1px 1px 2px #000,0 0 3px rgba(0,0,0,.6)}
 .icon svg,.icon img{width:48px;height:48px;display:block;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
 .icon span{padding:0 2px}
@@ -123,13 +126,6 @@ a{color:#0b4bd6}
 .start span{padding-right:2px}
 .start:hover{filter:brightness(1.08)}
 .start.down,.start:active{filter:brightness(.85)}
-.quick{display:flex;align-items:center;gap:2px;padding:0 8px 0 2px;margin-right:4px;border-right:1px solid #1a3c9c;box-shadow:1px 0 #3c7ef0}
-.pin{position:relative;display:flex;width:26px;height:24px;align-items:center;justify-content:center;border-radius:3px}
-.pin img{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.pin:hover{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.pin:active{background:rgba(0,0,40,.25)}
-.pin::after{content:attr(aria-label);position:absolute;bottom:32px;left:50%;transform:translateX(-50%);background:#ffffe1;color:#000;border:1px solid #000;font-size:11px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
-.pin:hover::after,.pin:focus-visible::after{opacity:1}
 .tasks{flex:1;display:flex;align-items:center;gap:3px;min-width:0;padding:0 4px}
 .task{flex:0 1 160px;min-width:0;height:22px;display:flex;align-items:center;gap:5px;padding:0 8px;border:0;border-radius:3px;color:#fff;font:inherit;cursor:pointer;text-align:left;
   background:#3c81f3;box-shadow:inset -1px -1px rgba(0,0,0,.3),inset 1px 1px rgba(255,255,255,.3)}
@@ -144,9 +140,12 @@ a{color:#0b4bd6}
   html,body{height:auto}body{overflow:visible}
   .desktop{position:static;padding:16px 16px 50px;display:flex;flex-direction:column;gap:18px}
   .icons,.me{position:static;transform:none;width:auto}
-  .icons{order:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;justify-items:center}
+  .icons.left{order:1}.icons.right{order:2}.me{order:3}
+  .icons.top{display:flex;justify-content:center}
+  .icons.left,.icons.right{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;justify-items:center}
+  .desktop{gap:10px}
   .icon{width:auto}
-  .me{order:2;margin-top:10px}.spin{width:230px}
+  .me{margin-top:10px}.spin{width:230px}
   .hello{display:block;position:relative;left:auto;transform:none;width:auto;margin-top:16px}
   .folder{position:fixed!important;left:6px!important;right:6px;top:6px!important;width:auto!important}
   .folder .body{max-height:calc(100vh - 90px)}
@@ -158,5 +157,4 @@ a{color:#0b4bd6}
   .start{font-size:17px;padding:0 12px 0 6px;margin-right:4px}
   .task{flex:0 1 auto;padding:0 6px}.task span{display:none}.task:not(:has(img)) span{display:inline;max-width:60px}
   .tray{padding:0 10px}
-  .quick{padding:0 4px 0 0}.pin{width:30px;height:28px}.pin img{width:22px;height:22px}.pin::after{display:none}
-}
+  }

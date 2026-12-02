@@ -69,16 +69,18 @@ function openFolder(f) {
 
 const link = (f, cls, inner) => {
   const ext = f.href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
-  return `<a class="${cls}" href="${f.href}"${ext} aria-label="${f.label}" title="${f.label}">${inner}</a>`;
+  return `<a class="${cls}" href="${f.href}"${ext}>${inner}</a>`;
 };
-document.getElementById("icons").innerHTML = FOLDERS.filter(f => !f.pinned).map(f => {
+const iconHTML = f => {
   const inner = `${f.img ? `<img src="${f.img}" alt="">` : ICONS[f.icon]}<span>${f.label}</span>`;
   return f.href ? link(f, "icon", inner) : `<button class="icon" data-id="${f.id}">${inner}</button>`;
-}).join("");
-document.getElementById("quick").innerHTML = FOLDERS.filter(f => f.pinned).map(f => link(f, "pin", `<img src="${f.img}" alt="">`)).join("");
+};
+// side: "left" / "right" = desktop columns, "top" = above the photo.
+["left", "right", "top"].forEach(side =>
+  document.getElementById("icons-" + side).innerHTML = FOLDERS.filter(f => f.side === side).map(iconHTML).join(""));
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
-document.getElementById("me").onclick = e => e.currentTarget.classList.toggle("open");
+document.getElementById("me").onclick = e => { if (!e.target.closest(".icon")) e.currentTarget.classList.toggle("open"); };
 
 // Start button: decorative for now (see START_MENU in content.js).
 const start = document.getElementById("start");
