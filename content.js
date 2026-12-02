@@ -65,19 +65,19 @@ const BUILDS_HTML = `<div class="tiles">${BUILDS.map((b, i) =>
   `<a class="tile" href="${b.url}" target="_blank" data-i="${i}"><img src="${b.icon}" alt=""><span>${b.label || b.name}</span><small>${b.text}</small></a>`).join("")}</div>`;
 
 const FOLDERS = [
-  { id: "work", side: "right", label: "Work", icon: "briefcase", img: "img/icons/work.webp", title: "work", width: 760,
+  { id: "work", side: "right", label: "Work", icon: "briefcase", img: "img/icons/work.webp", title: "Work", width: 760,
     html: WORK_HTML },
 
-  { id: "builds", side: "left", label: "Passion Projects", icon: "gear", img: "img/icons/builds.webp", title: "passion projects", width: 520,
+  { id: "builds", side: "left", label: "Passion Projects", icon: "gear", img: "img/icons/builds.webp", title: "Passion Projects", width: 520,
     html: BUILDS_HTML },
 
-  { id: "music", side: "left", label: "Music", icon: "note", img: "img/icons/spotify.svg", title: "music",
+  { id: "music", side: "left", label: "Music", icon: "note", img: "img/icons/spotify.svg", title: "Music",
     html: `
       <p>A line about the music you make and why.</p>
       <div class="video">your music video here</div>
             <p class="todo">Placeholder: upload the videos to YouTube (Public or Unlisted) and send me the links. They will play right here.</p>` },
 
-  { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "gaming",
+  { id: "gaming", side: "left", label: "Gaming", icon: "controller", img: "img/icons/gaming.webp", title: "Gaming",
     html: `
       <div class="rank">IMMORTAL</div>
       <p><b>Peak rank: Immortal.</b> Top ~1% of players.</p>
@@ -92,7 +92,7 @@ const FOLDERS = [
       <p class="small">The latest day plays first, then the days before it. <a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 
-  { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "resume.pdf",
+  { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf",
     html: `
       <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
       <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
