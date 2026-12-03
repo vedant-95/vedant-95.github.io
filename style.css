@@ -44,7 +44,7 @@ a{color:#0b4bd6}
 .icons.left{left:10px}
 .icons.right{right:10px;flex-wrap:wrap-reverse}
 .icons.corner{top:auto;right:10px;bottom:10px}
-.icons.top{position:static;flex-direction:row;justify-content:center;align-content:center;margin-bottom:4px}
+.icons.top{position:relative;z-index:1;flex-direction:row;justify-content:center;align-content:center;margin-bottom:-55px}
 .icon{width:86px;background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-size:12px;line-height:1.25;text-align:center;text-decoration:none;padding:3px 2px;text-shadow:1px 1px 2px #000,0 0 3px rgba(0,0,0,.6)}
 .icon svg,.icon img{width:48px;height:48px;display:block;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
 .icon span{padding:0 2px}
@@ -152,7 +152,7 @@ a{color:#0b4bd6}
   .desktop{position:static;padding:16px 16px 50px;display:flex;flex-direction:column;gap:18px}
   .icons,.me{position:static;transform:none;width:auto}
   .icons.left{order:1}.icons.right{order:2}.me{order:3}.icons.corner{order:4;align-content:center}
-  .icons.top{display:flex;justify-content:center}
+  .icons.top{display:flex;justify-content:center;margin-bottom:-42px}
   .icons.left,.icons.right{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;justify-items:center}
   .desktop{gap:10px}
   .icon{width:auto}
