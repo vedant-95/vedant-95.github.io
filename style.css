@@ -70,6 +70,7 @@ a{color:#0b4bd6}
 .job span{position:absolute;left:calc(100% + 8px);top:1px;white-space:nowrap;font-size:12px}
 .job.flip span{left:auto;right:calc(100% + 8px)}
 .job.inside span{left:10px;color:#fff}.job.inside em{color:#000}
+.job .yr{font-style:normal}
 .job em{font-style:normal;font-weight:700;font-size:11px;background:#e9ff3a;border:1px solid #000;padding:0 4px;margin-left:4px;display:inline-block;transform:rotate(-4deg)}
 .track{pointer-events:none}.track .job{pointer-events:auto}
 .job.school{background:repeating-linear-gradient(45deg,var(--c) 0 6px,#fff1b8 6px 12px)}
@@ -78,8 +79,9 @@ a{color:#0b4bd6}
 .job.band>span i{font-style:normal}
 .tl-info a{color:#1a3cff}
 .job.band.on{background:rgba(26,60,255,.14)}
-.job.cert{top:auto;bottom:14px;width:36px;height:36px;margin-left:calc(var(--dx,0px) - 18px);background:none;border:0;border-radius:0;box-shadow:none}
-.job.cert img{width:36px;height:36px;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.job.cert{top:auto;bottom:calc(20px + var(--dy,0px));width:36px;height:36px;margin-left:-18px;background:none;border:0;border-radius:0;box-shadow:none}
+.job.cert img{width:36px;height:36px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transition:transform .15s}
+.job.cert:hover img,.job.cert.on img{transform:scale(1.1)}
 .axis{position:absolute;left:0;right:0;bottom:2px;height:18px;font-size:11px;color:#555}
 .axis span{position:absolute;transform:translateX(-50%)}
 .tl-info{border:1px dashed #000;background:#fafafe;padding:8px 10px;min-height:112px}
@@ -160,8 +162,10 @@ a{color:#0b4bd6}
   .preview{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .job.band>span i{display:none}
-  .job span{font-size:10px}.job em{display:none}.axis span:nth-child(even){display:none}
+  .job span{font-size:10px}.job em{font-size:9px;padding:0 3px;margin-left:3px}.axis span:nth-child(even){display:none}
   .start{font-size:17px;padding:0 12px 0 6px;margin-right:4px}
   .task{flex:0 1 auto;padding:0 6px}.task span{display:none}.task:not(:has(img)) span{display:inline;max-width:60px}
   .tray{padding:0 10px}
   }
+@media (max-width:400px){.job .yr:has(+ em){display:none}}
+@media (max-width:768px){.job.cert{width:28px;height:28px;margin-left:-16px}.job.cert img{width:28px;height:28px}.job.cert[style*="--dy:42px"]{bottom:54px}}
