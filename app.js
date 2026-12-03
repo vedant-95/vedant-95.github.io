@@ -81,7 +81,25 @@ const iconHTML = f => {
   document.getElementById("icons-" + side).innerHTML = FOLDERS.filter(f => f.side === side).map(iconHTML).join(""));
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
-document.getElementById("me").onclick = e => { if (!e.target.closest(".icon")) e.currentTarget.classList.toggle("open"); };
+// The spinning photo (with Contact Me above it) can be dragged around on desktop; a plain click still toggles the hello balloon.
+const me = document.getElementById("me");
+let meMoved = false;
+me.querySelector(".spin").draggable = false;
+me.addEventListener("pointerdown", e => {
+  if (mobile() || e.target.closest(".icon") || e.target.closest(".hello")) return;
+  const r = me.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+  meMoved = false;
+  const move = ev => {
+    if (!meMoved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5) return;
+    meMoved = true; me.classList.add("dragging");
+    me.style.transform = "none";
+    me.style.left = Math.max(-r.width / 2, Math.min(innerWidth - r.width / 2, r.left + ev.clientX - sx)) + "px";
+    me.style.top = Math.max(-r.height / 2, Math.min(innerHeight - 30 - r.height / 3, r.top + ev.clientY - sy)) + "px";
+  };
+  const up = () => { me.classList.remove("dragging"); removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
+  addEventListener("pointermove", move); addEventListener("pointerup", up);
+});
+me.onclick = e => { if (meMoved) { meMoved = false; return; } if (!e.target.closest(".icon")) me.classList.toggle("open"); };
 
 // Gaming window: live Dota 2 stats from OpenDota's free public API (no key needed).
 const DOTA_ID = 88101533;
