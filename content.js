@@ -84,12 +84,21 @@ const FOLDERS = [
       <div class="dota" id="dota-stats"><p class="small">Loading Dota 2 stats...</p></div>
       <p><a class="btn" href="https://www.dotabuff.com/players/88101533" target="_blank" rel="noopener">My Dotabuff profile</a></p>` },
 
-  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400, onOpen: "loadShorts",
+  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400, onOpen: "loadMarkets",
     html: `
       <p><b>Not a Hedge Fund</b> is my investing diary on YouTube: one short a day with that day's P&amp;L, wins and losses both.</p>
       <p class="socials"><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn" href="https://www.instagram.com/not.a.hedge.fund/" target="_blank" rel="noopener">Instagram</a> <a class="btn" href="https://www.tiktok.com/@not.a.hedgefund" target="_blank" rel="noopener">TikTok</a></p>
       <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnMzS62iq4tpQ1WdRh0-AyA" title="Not a Hedge Fund, latest videos" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
       <div class="shorts" id="nahf-shorts"></div>
+      <div class="nahf" id="nahf-panel">
+        <div class="stats nahf-stats"></div>
+        <div class="nahf-grid">
+          <section class="nahf-chart"><div class="nahf-head"><h4>Growth vs the S&amp;P 500</h4><div class="ranges"></div></div><svg role="img" aria-label="Portfolio growth compared with the S&amp;P 500"></svg><p class="small nahf-note"></p></section>
+          <section><h4>Positions</h4><table class="nahf-pos"><thead><tr><th>Ticker</th><th>Share of portfolio</th><th>Unrealized P&amp;L</th></tr></thead><tbody></tbody></table></section>
+          <section><h4>All-time by ticker</h4><div class="nahf-rank"></div><p class="small">Points of total return from each ticker, closed trades and open positions together.</p></section>
+        </div>
+        <p class="small nahf-upd"></p>
+      </div>
       <p class="small"><span class="one">The latest day plays first, then the days before it. </span><a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 

@@ -125,6 +125,23 @@ a{color:#0b4bd6}
 .shorts figure{margin:0;width:230px;flex:none}
 .shorts .yt{width:100%;height:auto;margin:0}
 .shorts figcaption{margin-top:6px;font-size:12px;color:#333;text-align:center}
+.nahf{display:none}
+.window.maxed.has-markets .nahf{display:block;margin-top:14px;border-top:1px solid #d6d0c5;padding-top:12px}
+.nahf-stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
+.nahf b.up,.nahf .up{color:#2f8f1f}.nahf b.down,.nahf .down{color:#c0262d}.nahf-stats b:not(.up):not(.down){color:#000}
+.nahf-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:start}
+.nahf-grid section{border:1px solid #919b9c;padding:10px 12px;min-width:0}
+.nahf h4{margin:0 0 8px;font:700 13px Tahoma,sans-serif}.nahf h5{margin:6px 0 4px;font:700 11px Tahoma,sans-serif;color:#555}
+.nahf-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.nahf-head h4{margin:0}
+.ranges{display:flex;gap:2px}.ranges button{font:11px Tahoma,sans-serif;padding:3px 9px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(180deg,#fff,#ece9d8);cursor:pointer;min-height:24px}
+.ranges button.on{background:#1a3cff;color:#fff;border-color:#0831d9}
+.nahf-chart svg{display:block;width:100%;margin-top:8px;font:11px Tahoma,sans-serif}
+.nahf-pos{width:100%;border-collapse:collapse;font-size:12px}.nahf-pos th{text-align:left;font-size:11px;color:#555;font-weight:400;border-bottom:1px solid #d6d0c5;padding:3px 4px}
+.nahf-pos td{padding:4px;border-bottom:1px solid #f0eee8;white-space:nowrap}.nahf-pos td:first-child{font-weight:700}.nahf-pos small{font-weight:400;color:#777}
+.nahf-pos .bar{display:inline-block;width:46px;height:8px;margin-right:6px;background:linear-gradient(90deg,#9fb8ff var(--w),#eee var(--w));vertical-align:middle}
+.rk{display:grid;grid-template-columns:48px minmax(0,1fr) 58px;align-items:center;gap:6px;font-size:12px;padding:2px 0}.rk span{font-weight:700}.rk b{text-align:right}
+.rk i{height:8px;width:var(--w);background:#2f8f1f}.rk i.down{background:#c0262d}
+@media (max-width:1100px){.nahf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nahf-chart{grid-column:1/-1}.nahf-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .old{margin:0}
 .old img{display:block;width:100%;border:1px solid #919b9c}
 .old figcaption{margin-top:6px;font-size:12px;color:#444}

@@ -40,6 +40,12 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - `data/shorts.json` is written by `scripts/sync_youtube.py` from the channel's public RSS feed (Shorts only, no API key). `.github/workflows/youtube-sync.yml` runs it every 6 hours, on demand, and when the script changes.
 - Instagram (@not.a.hedge.fund) and TikTok (@not.a.hedgefund) buttons sit next to Subscribe.
 
+## Not a Hedge Fund markets panel (maximised window)
+- Shows a stats strip (return on money put in, time-weighted growth vs the S&P 500, best day, worst day, trading days), a growth chart vs the S&P 500 with 1M/3M/6M/1Y/5Y/All buttons, positions (share of portfolio and unrealized P&L %), and the top 5 and bottom 5 tickers all-time (points of total return, closed trades plus open positions). Code: `loadMarkets` / `drawMarkets` in app.js.
+- Data: `data/markets.json`, percentages only. Build it with `python3 tools/markets/build_markets.py PATH/TO/ledger.md`. The ledger lives in Vedant's "Not a Hedge Fund" Claude project; it has deposits and dollar values, so it must never be committed here.
+- S&P 500 = SPY daily closes in `tools/markets/spy.csv` (source: financialcontent.com historical quotes). Add a row per trading day before rebuilding.
+- Refresh (manual for now): after each daily session, copy the latest ledger, append SPY's close, run the build script, commit `data/markets.json` and `tools/markets/spy.csv`, push. Tracking started Nov 10, 2026, so the longer ranges show everything so far.
+
 ## Old Versions
 - Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.
 

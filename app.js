@@ -148,6 +148,67 @@ async function loadShorts(win) {
   draw();
 }
 
+// Financial markets window, maximised: stats, growth vs the S&P 500, positions and all-time ranking.
+// data/markets.json holds percentages only. It is built from the private trading ledger with
+// tools/markets/build_markets.py (see HANDOFF.md); the ledger itself never goes in this repo.
+function loadMarkets(win) {
+  loadShorts(win);
+  fetch("data/markets.json", { cache: "no-cache" }).then(r => r.json()).then(m => drawMarkets(win, m)).catch(() => {});
+}
+function drawMarkets(win, m) {
+  const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "%";
+  const tone = v => v > 0 ? "up" : v < 0 ? "down" : "";
+  const fmt = iso => new Date(iso + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  const st = m.stats;
+  win.classList.add("has-markets");
+  win.querySelector(".nahf-stats").innerHTML = [
+    [pct(st.total, 2), "return on money put in", tone(st.total)],
+    [pct(st.twr, 1), `vs ${pct(st.spy, 1)} for the S&amp;P 500 since ${fmt(m.since)}`, tone(st.twr - st.spy)],
+    [pct(st.best.chg, 2), `best day (Day ${esc(st.best.day)})`, "up"],
+    [pct(st.worst.chg, 2), `worst day (Day ${esc(st.worst.day)})`, "down"],
+    [esc(st.days), "trading days posted", ""]
+  ].map(([b, t, c]) => `<div><b class="${c}">${b}</b>${t}</div>`).join("");
+  win.querySelector(".nahf-pos tbody").innerHTML = m.positions.map(p =>
+    `<tr><td>${esc(p.t)}${p.short ? ' <small>short</small>' : ""}</td><td><span class="bar" style="--w:${Math.min(100, p.w)}%"></span>${p.w.toFixed(1)}%</td><td class="${tone(p.pl)}">${p.pl == null ? "" : pct(p.pl)}</td></tr>`).join("");
+  const rank = (title, list, cls) => `<h5>${title}</h5>` + list.map(c =>
+    `<div class="rk"><span>${esc(c.t)}</span><i class="${cls}" style="--w:${Math.min(100, 100 * Math.abs(c.c) / Math.abs(m.winners[0]?.c || 1))}%"></i><b class="${tone(c.c)}">${pct(c.c, 2)}</b></div>`).join("");
+  win.querySelector(".nahf-rank").innerHTML = rank("Top 5", m.winners, "up") + rank("Bottom 5", m.losers, "down");
+  win.querySelector(".nahf-upd").textContent = `Updated ${fmt(m.updated)} from my trading ledger. Percentages only. Not financial advice.`;
+
+  const RANGES = [["1M", 1], ["3M", 3], ["6M", 6], ["1Y", 12], ["5Y", 60], ["All", 0]];
+  const box = win.querySelector(".ranges"), svg = win.querySelector(".nahf-chart svg"), note = win.querySelector(".nahf-note");
+  let cur = "All";
+  box.innerHTML = RANGES.map(([k]) => `<button type="button" data-r="${k}">${k}</button>`).join("");
+  box.onclick = e => { const b = e.target.closest("button"); if (b) { cur = b.dataset.r; draw(); } };
+  const draw = () => {
+    box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.r === cur));
+    const months = RANGES.find(r => r[0] === cur)[1], end = new Date(m.updated + "T12:00:00");
+    const from = new Date(end); from.setMonth(from.getMonth() - months);
+    let pts = m.series.filter(s => s.s != null && (!months || new Date(s.d + "T12:00:00") >= from));
+    const clipped = months && new Date(m.since + "T12:00:00") > from;
+    if (pts.length < 2) pts = m.series.slice(-2);
+    const p0 = pts[0], re = (v, b) => 100 * ((1 + v / 100) / (1 + b / 100) - 1);
+    const P = pts.map(s => re(s.p, p0.p)), S = pts.map(s => re(s.s, p0.s));
+    const W = svg.clientWidth || 600, H = 240, L = 44, R = 92, T = 12, B = 26;
+    const lo = Math.min(0, ...P, ...S), hi = Math.max(0, ...P, ...S), pad = (hi - lo) * .08 || 1;
+    const y = v => T + (H - T - B) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
+    const x = i => L + (W - L - R) * i / (pts.length - 1);
+    const line = (A, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${A.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ")}"/>`;
+    const step = (hi - lo) > 12 ? 5 : (hi - lo) > 5 ? 2 : 1, ticks = [];
+    for (let v = Math.ceil((lo - pad) / step) * step; v <= hi + pad; v += step) ticks.push(v);
+    const lab = (A, c, name) => `<text x="${x(A.length - 1) + 6}" y="${y(A[A.length - 1]) + 4}" fill="${c}" font-weight="700">${name} ${pct(A[A.length - 1])}</text>`;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    svg.innerHTML = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? "#e3e3e3" : "#999"}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" fill="#666">${v > 0 ? "+" : ""}${v}%</text>`).join("") +
+      `<text x="${L}" y="${H - 6}" fill="#666">${fmt(p0.day === "0" ? m.since : p0.d)}</text><text x="${W - R}" y="${H - 6}" fill="#666" text-anchor="end">${fmt(pts[pts.length - 1].d)}</text>` +
+      line(S, "#1a3cff") + line(P, "#2f8f1f") + lab(P, "#2f8f1f", "Me") + lab(S, "#1a3cff", "S&amp;P");
+    note.textContent = (clipped || !months ? `Tracking started ${fmt(m.since)}, so this shows everything so far. ` : "") +
+      "My line is time-weighted, so money I add doesn't count as growth. S&P 500 is SPY's daily close.";
+  };
+  new ResizeObserver(() => win.classList.contains("maxed") && draw()).observe(svg);
+  draw();
+}
+
 // Start button: decorative for now (see START_MENU in content.js).
 const start = document.getElementById("start");
 start.onclick = () => { start.classList.add("down"); setTimeout(() => start.classList.remove("down"), 180); };
@@ -188,9 +249,11 @@ document.addEventListener("mouseover", e => {
   preview.dataset.i = tile.dataset.i;
   preview.innerHTML = `<div class="bar"><i></i><i></i><i></i><span>${new URL(b.url).host}</span></div>` +
     (b.video ? `<video src="${b.video}" autoplay muted loop playsinline></video>` : "") + `<p><b>${b.name}</b><br>${b.text}</p>`;
-  const r = tile.getBoundingClientRect(), wr = tile.closest(".window").getBoundingClientRect(), pw = 420;
+  // Sit just under the hovered tile (flip above it if there is no room), not at the window's bottom edge.
+  const r = tile.getBoundingClientRect(), pw = 420, ph = b.video ? 360 : 100, floor = innerHeight - 40;
+  const top = r.bottom + 8 + ph <= floor ? r.bottom + 8 : r.top - ph - 8;
   preview.style.left = Math.max(10, Math.min(r.left + 20, innerWidth - pw - 10)) + "px";
-  preview.style.top = Math.max(10, Math.min(wr.bottom - 24, innerHeight - (b.video ? 380 : 120))) + "px";
+  preview.style.top = Math.max(10, Math.min(top, floor - ph)) + "px";
   preview.style.zIndex = z + 1;
   preview.classList.add("on");
 });
