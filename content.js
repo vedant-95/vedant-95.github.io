@@ -84,12 +84,13 @@ const FOLDERS = [
       <div class="dota" id="dota-stats"><p class="small">Loading Dota 2 stats...</p></div>
       <p><a class="btn" href="https://www.dotabuff.com/players/88101533" target="_blank" rel="noopener">My Dotabuff profile</a></p>` },
 
-  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400,
+  { id: "markets", side: "left", label: "Financial Markets", icon: "chart", img: "img/icons/robinhood.svg", title: "Not a Hedge Fund", width: 400, onOpen: "loadShorts",
     html: `
       <p><b>Not a Hedge Fund</b> is my investing diary on YouTube: one short a day with that day's P&amp;L, wins and losses both.</p>
-      <p><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
+      <p class="socials"><a class="btn" href="https://www.youtube.com/@not.a.hedgefund?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn" href="https://www.instagram.com/not.a.hedge.fund/" target="_blank" rel="noopener">Instagram</a> <a class="btn" href="https://www.tiktok.com/@not.a.hedgefund" target="_blank" rel="noopener">TikTok</a></p>
       <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnMzS62iq4tpQ1WdRh0-AyA" title="Not a Hedge Fund, latest videos" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
-      <p class="small">The latest day plays first, then the days before it. <a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
+      <div class="shorts" id="nahf-shorts"></div>
+      <p class="small"><span class="one">The latest day plays first, then the days before it. </span><a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 
   { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf",

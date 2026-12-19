@@ -119,6 +119,35 @@ async function loadDota(win) {
   } catch (e) { box.innerHTML = ""; }
 }
 
+// Financial markets window: when maximised, a row of recent shorts, newest on the left.
+// data/shorts.json is refreshed by .github/workflows/youtube-sync.yml from the channel's RSS feed.
+async function loadShorts(win) {
+  let list = [];
+  try { list = await fetch("data/shorts.json", { cache: "no-cache" }).then(r => r.json()); } catch (e) { return; }
+  list = list.filter(v => /^[\w-]{11}$/.test(v.id));
+  if (!list.length) return;
+  win.classList.add("has-shorts");
+  const row = win.querySelector("#nahf-shorts");
+  const draw = () => {
+    if (!win.classList.contains("maxed")) { row.innerHTML = ""; row.dataset.n = ""; return; }
+    const card = 230, gap = 28;                               // roomy cards, never crowded
+    const n = Math.max(1, Math.min(list.length, Math.floor((row.clientWidth + gap) / (card + gap))));
+    if (row.dataset.n == n) return;
+    row.dataset.n = n;
+    row.innerHTML = "";
+    list.slice(0, n).forEach((v, i) => {
+      const f = document.createElement("figure");
+      f.innerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div><figcaption></figcaption>`;
+      f.querySelector("iframe").title = v.title;
+      f.querySelector("figcaption").textContent = (i ? "" : "Latest: ") + v.title;
+      row.appendChild(f);
+    });
+  };
+  new MutationObserver(draw).observe(win, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", draw);
+  draw();
+}
+
 // Start button: decorative for now (see START_MENU in content.js).
 const start = document.getElementById("start");
 start.onclick = () => { start.classList.add("down"); setTimeout(() => start.classList.remove("down"), 180); };

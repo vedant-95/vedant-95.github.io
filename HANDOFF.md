@@ -35,6 +35,11 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - "About me" was removed on purpose.
 - The "What's This Charge?" hover video is a mock iMessage chat (`tools/previews/wtc.html`), not a real recording. Swap it in if a real one exists.
 
+## Not a Hedge Fund shorts row
+- Maximising the Financial Markets window shows a row of recent shorts, newest on the left, as many as fit at 230px each (`loadShorts` in app.js). The small window keeps the single playlist embed.
+- `data/shorts.json` is written by `scripts/sync_youtube.py` from the channel's public RSS feed (Shorts only, no API key). `.github/workflows/youtube-sync.yml` runs it every 6 hours, on demand, and when the script changes.
+- Instagram (@not.a.hedge.fund) and TikTok (@not.a.hedgefund) buttons sit next to Subscribe.
+
 ## Old Versions
 - Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.
 
