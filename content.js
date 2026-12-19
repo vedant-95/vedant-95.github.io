@@ -58,6 +58,8 @@ const BUILDS = [
     text: "Chrome extension that hides YouTube spoilers for shows and matches you haven't seen yet." },
   { name: "Integral Psychedelic Community", label: "IPC website", url: "https://integralpsychedeliccommunity.com/index.html", icon: "img/builds/ipc.png", video: "img/builds/ipc.mp4",
     text: "Website for a Bay Area community: events calendar that syncs from Eventbrite, community leads and partners." },
+  { name: "Leo Teles, Psychedelic Guidance", label: "Leo Teles website", url: "https://vedant-95.github.io/leo-teles-website/", icon: "img/builds/leo.webp", video: "img/builds/leo.mp4",
+    text: "Website for a psychedelic guide: his story, how he works, safety and a one-tap way to book a discovery call." },
   { name: "What's This Charge?", url: "https://github.com/vedant-95/whats-this-charge", icon: "img/builds/wtc.webp", video: "img/builds/wtc.mp4",
     text: "Hackathon project: an iMessage bot for confusing bank and card charges. Text it the line from your statement and it replies with the real business, its website and how sure it is." }
 ];
