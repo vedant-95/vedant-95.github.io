@@ -199,8 +199,10 @@ a{color:#0b4bd6}
 
 /* Resume window: the full resume as a page, with a download bar on top */
 #f-resume .body{max-height:75vh;padding:0;background:#ece9d8}
+#f-resume.maxed .body{max-height:none;background:#8c8c8c}
+#f-resume.maxed .cv{margin:20px auto 28px;padding:40px 52px 44px}
 .cv-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#ece9d8;border-bottom:1px solid #aca899;font-size:12px;color:#333}
-.cv{background:#fff;margin:12px;padding:26px 32px 28px;box-shadow:0 1px 4px rgba(0,0,0,.25);font:13px/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000}
+.cv{background:#fff;max-width:816px;margin:12px auto;padding:26px 32px 28px;box-shadow:0 1px 4px rgba(0,0,0,.25);font:13px/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000}
 .cv h1{margin:0;text-align:center;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
 .cv-contact{margin:4px 0 6px;text-align:center}
 .cv i{font-style:normal;color:#444;padding:0 4px}
@@ -219,6 +221,7 @@ a{color:#0b4bd6}
 .cv-note{font-style:italic;color:#444}
 @media (max-width:768px){
   #f-resume .body{max-height:calc(100vh - 90px)}
+  #f-resume.maxed .cv{margin:8px;padding:18px 16px}
   .cv{margin:6px;padding:16px 14px;font-size:12.5px}
   .cv h1{font-size:19px}
   .cv-row{flex-wrap:wrap;gap:0 8px}
