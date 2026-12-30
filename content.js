@@ -99,7 +99,7 @@ const FOLDERS = [
         </div>
         <p class="small nahf-upd"></p>
       </div>
-      <p class="small"><span class="one">The latest day plays first, then the days before it. </span><a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
+      <p class="small"><a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 
   { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf", width: 760,
