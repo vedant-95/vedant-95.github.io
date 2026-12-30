@@ -3,7 +3,9 @@
 Usage (from the repo root):  python3 tools/markets/build_markets.py PATH/TO/ledger.md
 The ledger is NOT in this repo and must never be committed. Only percentages and
 derived series are written out: no dollar amounts, deposits or account details.
-SPY closes come from tools/markets/spy.csv (append a row per trading day).
+SPY closes come from tools/markets/spy.csv. tools/markets/sync_spy.py (run by the
+markets-sync GitHub Action) fetches new closes and fills in the S&P column, so a day
+with no SPY row yet is written with "s": null and gets filled on the next sync.
 """
 import csv, json, re, sys
 from datetime import date
@@ -74,11 +76,11 @@ contrib = sorted(({"t": t, "c": round(100 * v / deposits, 2)} for t, v in pl_by.
 
 days = [r for r in log if r["chg"] is not None]
 best, worst = max(days, key=lambda r: r["chg"]), min(days, key=lambda r: r["chg"])
-last = series[-1]
+last = next(r for r in reversed(series) if r["s"] is not None)
 out = {
     "updated": log[-1]["date"], "since": log[1]["date"],
     "series": series,
-    "stats": {"total": log[-1]["net"], "twr": last["p"], "spy": last["s"],
+    "stats": {"total": log[-1]["net"], "twr": series[-1]["p"], "spy": last["s"],
               "best": {"chg": best["chg"], "day": best["day"], "date": best["date"]},
               "worst": {"chg": worst["chg"], "day": worst["day"], "date": worst["date"]},
               "days": int(re.sub(r"\D", "", log[-1]["day"]))},

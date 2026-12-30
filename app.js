@@ -150,7 +150,8 @@ async function loadShorts(win) {
 
 // Financial markets window, maximised: stats, growth vs the S&P 500, positions and all-time ranking.
 // data/markets.json holds percentages only. It is built from the private trading ledger with
-// tools/markets/build_markets.py (see HANDOFF.md); the ledger itself never goes in this repo.
+// tools/markets/build_markets.py, and the S&P column is filled by tools/markets/sync_spy.py
+// (see HANDOFF.md); the ledger itself never goes in this repo.
 function loadMarkets(win) {
   loadShorts(win);
   fetch("data/markets.json", { cache: "no-cache" }).then(r => r.json()).then(m => drawMarkets(win, m)).catch(() => {});
@@ -173,8 +174,8 @@ function drawMarkets(win, m) {
     `<tr><td>${esc(p.t)}${p.short ? ' <small>short</small>' : ""}</td><td><span class="bar" style="--w:${Math.min(100, p.w)}%"></span>${p.w.toFixed(1)}%</td><td class="${tone(p.pl)}">${p.pl == null ? "" : pct(p.pl)}</td></tr>`).join("");
   const rank = (title, list, cls) => `<h5>${title}</h5>` + list.map(c =>
     `<div class="rk"><span>${esc(c.t)}</span><i class="${cls}" style="--w:${Math.min(100, 100 * Math.abs(c.c) / Math.abs(m.winners[0]?.c || 1))}%"></i><b class="${tone(c.c)}">${pct(c.c, 2)}</b></div>`).join("");
-  win.querySelector(".nahf-rank").innerHTML = rank("Top 5", m.winners, "up") + rank("Bottom 5", m.losers, "down");
-  win.querySelector(".nahf-upd").textContent = `Updated ${fmt(m.updated)} from my trading ledger. Percentages only. Not financial advice.`;
+  win.querySelector(".nahf-rank").innerHTML = rank(`Top ${m.winners.length}`, m.winners, "up") + rank(`Bottom ${m.losers.length}`, m.losers, "down");
+  win.querySelector(".nahf-upd").textContent = `Updated ${fmt(m.updated)}. Not financial advice.`;
 
   const RANGES = [["1M", 1], ["3M", 3], ["6M", 6], ["1Y", 12], ["5Y", 60], ["All", 0]];
   const box = win.querySelector(".ranges"), svg = win.querySelector(".nahf-chart svg"), note = win.querySelector(".nahf-note");

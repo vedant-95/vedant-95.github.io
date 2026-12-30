@@ -43,8 +43,10 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Not a Hedge Fund markets panel (maximised window)
 - Shows a stats strip (return on money put in, time-weighted growth vs the S&P 500, best day, worst day, trading days), a growth chart vs the S&P 500 with 1M/3M/6M/1Y/5Y/All buttons, positions (share of portfolio and unrealized P&L %), and the top 5 and bottom 5 tickers all-time (points of total return, closed trades plus open positions). Code: `loadMarkets` / `drawMarkets` in app.js.
 - Data: `data/markets.json`, percentages only. Build it with `python3 tools/markets/build_markets.py PATH/TO/ledger.md`. The ledger lives in Vedant's "Not a Hedge Fund" Claude project; it has deposits and dollar values, so it must never be committed here.
-- S&P 500 = SPY daily closes in `tools/markets/spy.csv` (source: financialcontent.com historical quotes). Add a row per trading day before rebuilding.
-- Refresh (manual for now): after each daily session, copy the latest ledger, append SPY's close, run the build script, commit `data/markets.json` and `tools/markets/spy.csv`, push. Tracking started Nov 10, 2026, so the longer ranges show everything so far.
+- S&P 500 = SPY daily closes in `tools/markets/spy.csv`. Filled automatically by `tools/markets/sync_spy.py` via `.github/workflows/markets-sync.yml` (weekdays 22:30 UTC, and on every push of `data/markets.json`); it fetches Yahoo's chart API, falls back to Stooq, and only touches spy.csv plus the "s" values and stats.spy in markets.json. No keys needed.
+- Refresh of positions/stats: run the build script on the newest ledger (the ledger file in his "Not a Hedge Fund" Claude project is updated after every daily session), commit `data/markets.json`, push. The S&P column fills itself a minute later. A day with no SPY close yet is written as `"s": null` and the chart stops at the last day that has one.
+- Footer reads "Updated <date>. Not financial advice." (Vedant asked on Dec 30 to drop "from my trading ledger" and "Percentages only"). The data is still percentages only.
+- Tracking started Nov 10, 2026, so the longer ranges show everything so far.
 
 ## Old Versions
 - Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.
