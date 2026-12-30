@@ -196,3 +196,31 @@ a{color:#0b4bd6}
   }
 @media (max-width:400px){.job .yr:has(+ em){display:none}}
 @media (max-width:768px){.job.cert{width:28px;height:28px;margin-left:-16px}.job.cert img{width:28px;height:28px}.job.cert[style*="--dy:42px"]{bottom:54px}}
+
+/* Resume window: the full resume as a page, with a download bar on top */
+#f-resume .body{max-height:75vh;padding:0;background:#ece9d8}
+.cv-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#ece9d8;border-bottom:1px solid #aca899;font-size:12px;color:#333}
+.cv{background:#fff;margin:12px;padding:26px 32px 28px;box-shadow:0 1px 4px rgba(0,0,0,.25);font:13px/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000}
+.cv h1{margin:0;text-align:center;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.cv-contact{margin:4px 0 6px;text-align:center}
+.cv i{font-style:normal;color:#444;padding:0 4px}
+.cv a{color:#0b57d0}
+.cv h2{margin:14px 0 6px;padding-bottom:2px;border-bottom:1px solid #333;font-size:14px;text-transform:uppercase;color:#1a1a1a}
+.cv p{margin:0 0 4px}
+.cv ul{margin:2px 0 8px;padding-left:20px}
+.cv li{margin:0 0 2px}
+.cv-row{display:flex;gap:12px;align-items:baseline;margin-top:6px}
+.cv li .cv-row,.cv h2 + .cv-row{margin-top:0}
+.cv-row > span:first-child{flex:1}
+.cv-loc{flex:1}
+.cv-date{margin-left:auto;white-space:nowrap}
+.cv em.cv-date{font-style:italic}
+.cv-role{font-weight:700}
+.cv-note{font-style:italic;color:#444}
+@media (max-width:768px){
+  #f-resume .body{max-height:calc(100vh - 90px)}
+  .cv{margin:6px;padding:16px 14px;font-size:12.5px}
+  .cv h1{font-size:19px}
+  .cv-row{flex-wrap:wrap;gap:0 8px}
+  .cv-row .cv-date{margin-left:0;flex-basis:100%;font-size:12px;color:#444}
+}

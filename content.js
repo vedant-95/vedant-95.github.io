@@ -102,10 +102,85 @@ const FOLDERS = [
       <p class="small"><span class="one">The latest day plays first, then the days before it. </span><a href="https://www.youtube.com/@not.a.hedgefund/shorts" target="_blank" rel="noopener">See every day on YouTube</a></p>` },
 
 
-  { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf",
+  { id: "resume", side: "right", label: "Resume.pdf", icon: "doc", img: "img/icons/pdf.svg", title: "Resume.pdf", width: 760,
     html: `
-      <p>Data Science Manager. Marketing measurement, causal inference, experimentation, and LLM systems.</p>
-      <p><a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume.pdf</a></p>` },
+      <div class="cv-bar"><span>Vedant Kshirsagar · Resume</span><a class="btn" href="resume.pdf?v=20261230" download="Vedant_Kshirsagar_Resume.pdf">Download PDF</a></div>
+      <article class="cv">
+        <h1>Vedant Kshirsagar</h1>
+        <p class="cv-contact">vedant_95@hotmail.com <i>|</i> <a href="https://www.linkedin.com/in/vedant-kshirsagar/" target="_blank" rel="noopener">LinkedIn</a> <i>|</i> <a href="https://vedant-95.github.io/">Portfolio</a> <i>|</i> <a href="https://www.tenantpin.com/" target="_blank" rel="noopener">tenantpin.com</a></p>
+
+        <h2>Summary</h2>
+        <p>Data Science Manager with 8 years across payments, consumer lending and fraud at VISA, LendingClub, PNC Bank and Experian, specializing in marketing measurement, causal inference and experimentation. Built uplift models measuring marketing incrementality that generated $45M in incremental loan issuances, ran experiments adding $20M more, and guided partner budget allocation for a channel driving 30% of LendingClub's revenue. Owned VISA's merchant data platform behind $50M+ in annual revenue and represented VISA's MIT product with partners including Stripe and Worldpay. Leads analyst teams and advises VP and C-level stakeholders. Anthropic-certified Claude Architect applying LLMs and agentic systems to automate analytical workflows.</p>
+
+        <h2>Professional Experience</h2>
+        <div class="cv-row"><b>EXL Services – Confidential Client</b> <span class="cv-loc">| Foster City, CA</span><b class="cv-date">Jan 2026 – Present</b></div>
+        <p class="cv-role">Data Science Manager</p>
+        <ul>
+          <li>Leading product development of a self-serve ML platform that lets enterprise marketing clients build custom propensity models by combining their own customer data with EXL data assets, architected on AWS (S3, SageMaker).</li>
+          <li>Built XGBoost, Random Forest and Logistic Regression pipelines scoring customer likelihood to respond to cross-sell and up-sell offers, informing audience targeting for marketing campaigns.</li>
+          <li>Own end-to-end delivery of a 15-dashboard workforce analytics suite covering 10,000+ employees: gathering requirements with operations managers and executives, defining KPIs, building the SQL data layer and deploying in Power BI. The dashboards give leaders employee-level visibility into productivity and turnaround times to guide resourcing and performance decisions.</li>
+          <li>Present findings and recommendations to operations leadership and executives, turning dashboard insights into concrete actions on staffing and workload allocation.</li>
+        </ul>
+        <div class="cv-row"><b>EXL Services – LendingClub</b> <span class="cv-loc">| San Francisco, CA</span><b class="cv-date">Jan 2025 – Dec 2025</b></div>
+        <p class="cv-role">Senior Data Scientist</p>
+        <ul>
+          <li>Led a team of 3 analysts owning analytics for the Partner and Affiliate Marketing channel for Personal Loans, a channel contributing 30% of LendingClub's total revenue.</li>
+          <li>Measured marketing effectiveness across partner channels, comparing ROI and cost per issuance by partner while accounting for seasonality and diminishing returns, to guide budget allocation across partners.</li>
+          <li>Built propensity and uplift models (T-learners) to measure incrementality, separating customers who would apply for loans organically from those persuadable by marketing, focusing campaign spend on incremental borrowers and generating $45M in incremental loan issuances.</li>
+          <li>Designed and ran an A/B test on the application form for the channel's largest partner, with hundreds of millions in quarterly issuances, driving $20M in incremental loan issuances.</li>
+          <li>Tracked weekly loan issuances against forecast across partner traffic, diagnosing funnel drop-offs and driving corrective actions, including pricing experiments, to keep issuances typically within 2% of forecast in partnership with forecasting and credit risk teams.</li>
+        </ul>
+        <div class="cv-row"><b>EXL Services – VISA Inc.</b> <span class="cv-loc">| Foster City, CA</span><b class="cv-date">Mar 2022 – Dec 2024</b></div>
+        <p class="cv-role">Senior Data Scientist</p>
+        <ul>
+          <li>Owned VISA's Merchant Data Platform, which identifies the true merchant behind payment transactions using payment service provider (PSP) and transaction data. The platform is the source of merchant data for Merchant Analytics, Revenue Analytics, 3-D Secure and Merchant Initiated Transactions (MIT) teams, which together generate $50M+ in annual revenue on this data.</li>
+          <li>Enhanced the clustering-based merchant identification model with Google Maps and OpenStreetMap (Overpass API) lookups, resolving business names from transaction latitude/longitude to improve merchant match accuracy.</li>
+          <li>Built a validation and alerting system for merchant identification, the first systematic check on results spanning billions of transactions, cutting maximum-priority incidents (including escalations from external bank partners) from 3 per quarter to 0.</li>
+          <li>Provided technical leadership to a global team of 15+ analysts and data scientists, working directly with the Director of Product Management and advising multiple VPs on translating business strategy into analytical solutions. Represented VISA's MIT product in external meetings with payment partners including Stripe and Worldpay.</li>
+          <li>Built executive Tableau dashboards used by the CEO and senior leadership to track VISA's public commitment to onboard 50 million small businesses; underlying data was referenced in earnings calls.</li>
+        </ul>
+        <div class="cv-row"><b>EXL Services – PNC Bank</b> <span class="cv-loc">| Pittsburgh, PA</span><b class="cv-date">Mar 2021 – Mar 2022</b></div>
+        <p class="cv-role">Data Scientist II</p>
+        <ul>
+          <li>Built a fully automated pipeline identifying check fraud cases requiring Suspicious Activity Report (SAR) filing, improving on the incumbent process by 20% and avoiding $4M per month in regulatory fines.</li>
+        </ul>
+        <div class="cv-row"><b>Experian</b> <span class="cv-loc">| Costa Mesa, CA</span><b class="cv-date">Jan 2020 – Jun 2020</b></div>
+        <p class="cv-role">Data Science Intern</p>
+        <ul>
+          <li>Built XGBoost and LightGBM probability-of-default models, achieving a 2% lift in recall.</li>
+          <li>Engineered and selected features from 200+ credit report attributes across 9M customers using information value, weight of evidence, SHAP and information gain; evaluated on AUC, Gini, KS, recall and specificity.</li>
+        </ul>
+        <div class="cv-row"><b>Standard Chartered</b> <span class="cv-loc">| Chennai, India</span><b class="cv-date">Jun 2017 – Oct 2018</b></div>
+        <p class="cv-role">Data Analyst</p>
+        <ul>
+          <li>Built an ML credit risk model assessing repayment capability for borrowers with no credit history, increasing loans issued by 15%.</li>
+          <li>Applied TF-IDF and clustering to classify unread MT599 SWIFT messages into categories for exploratory analysis.</li>
+        </ul>
+
+        <h2>Certifications &amp; Projects</h2>
+        <ul>
+          <li><div class="cv-row"><span><a href="https://www.credly.com/badges/74ca2ed9-8360-4b84-af15-a70b4ccecffb" target="_blank" rel="noopener"><b>Claude Certified Architect – Professional</b></a>, Anthropic <i>|</i> Score 855/1000</span><em class="cv-date">2026</em></div>
+            <p class="cv-note">Domains: enterprise-scale Claude deployment architecture and leadership, integration design, system optimization at scale, governance and responsible deployment practices.</p></li>
+          <li><div class="cv-row"><span><a href="https://www.credly.com/badges/f9aba080-01d4-4efb-86f8-f0de5037b60b/public_url" target="_blank" rel="noopener"><b>Claude Certified Architect – Foundations</b></a>, Anthropic <i>|</i> Score 815/1000</span><em class="cv-date">2026</em></div>
+            <p class="cv-note">Domains: agentic architecture and orchestration, tool design and MCP integration, prompt engineering and structured output, Claude Code configuration and workflows, context management and reliability.</p></li>
+          <li><a href="https://www.tenantpin.com/" target="_blank" rel="noopener"><b>tenantpin.com</b></a> – Designed, built and launched a production AI roommate matching platform for Bay Area renters, including a nightly Claude Haiku batch scoring pipeline.</li>
+          <li><a href="https://integralpsychedeliccommunity.com/" target="_blank" rel="noopener"><b>integralpsychedeliccommunity.com</b></a> – Built a website for a Bay Area community organization with automated event syncing: a nightly cron job scrapes Eventbrite for new events, and a Google Sheets pipeline lets non-technical website owners publish calendar updates without touching code.</li>
+          <li><a href="https://leohealingheart.com/" target="_blank" rel="noopener"><b>leohealingheart.com</b></a> – Designed and built a responsive website for an independent guidance practice, live on the client's own domain.</li>
+        </ul>
+
+        <h2>Education</h2>
+        <div class="cv-row"><span><b>University of California, Irvine</b> – M.S., Business Analytics (specialization in Data Science)</span><em class="cv-date">Jul 2019 – Jun 2020</em></div>
+        <div class="cv-row"><span><b>VIT University, Vellore, India</b> – B.Tech, Electronics and Instrumentation Engineering</span><em class="cv-date">Jun 2013 – May 2017</em></div>
+
+        <h2>Technical Skills</h2>
+        <ul>
+          <li><b>Languages &amp; Data:</b> SQL, Python (pandas, NumPy, scikit-learn, statsmodels, XGBoost, LightGBM), PySpark, R</li>
+          <li><b>Marketing Science &amp; Causal Inference:</b> Incrementality measurement, uplift modeling (T-learners), marketing effectiveness and budget allocation, A/B and multivariate testing, pricing tests, propensity modeling, segmentation, hypothesis testing, forecasting</li>
+          <li><b>Machine Learning:</b> Random Forest, Gradient Boosting, Logistic Regression, SVM, clustering, neural networks, transfer learning, ensemble methods, NLP</li>
+          <li><b>AI &amp; LLM Systems:</b> Agentic architecture and orchestration, MCP integration, tool design, prompt engineering, structured output, context management, LLM batch pipelines, Claude Code</li>
+          <li><b>Cloud &amp; BI:</b> AWS (S3, SageMaker), Tableau, Power BI, SAS, Excel, Git</li>
+        </ul>
+      </article>` },
 
   { id: "old", side: "corner", label: "Old Versions", img: "img/icons/folder.svg", title: "Old Versions", width: 620,
     html: `

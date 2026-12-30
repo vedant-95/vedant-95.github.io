@@ -52,7 +52,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 ## Still to do
 - Music: YouTube links.
 - Gaming: Dota 2. Window shows live rank, all-time win rate and last-20 record from the OpenDota API (`loadDota` in app.js, player 88101533; needs his Dota "Expose Public Match Data" on) plus a Dotabuff link. Twitch/YouTube links to come when he starts streaming.
-- resume.pdf: lives at the repo root (`resume.pdf`). Replace that file to update it. Vedant chose to publish it with the phone number included.
+- resume.pdf: lives at the repo root (`resume.pdf`). Vedant chose to publish it with the phone number included. The Resume.pdf window shows the whole resume as HTML (the `resume` entry in `FOLDERS`, styles under `.cv` in style.css) with a Download PDF button, so when the resume changes, replace `resume.pdf` AND update that HTML, and bump the `?v=` on the download link. The HTML copy leaves the phone number out (site rule).
 
 ## Webull auto-sync idea (not built)
 Webull has an official OpenAPI (https://developer.webull.com) with Account Balance, Account Positions and Order History endpoints (Python SDK: `webull-openapi-python-sdk`).
