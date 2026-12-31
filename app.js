@@ -81,6 +81,28 @@ const iconHTML = f => {
   document.getElementById("icons-" + side).innerHTML = FOLDERS.filter(f => f.side === side).map(iconHTML).join(""));
 document.querySelectorAll("button.icon").forEach(b => b.onclick = () => openFolder(FOLDERS.find(f => f.id === b.dataset.id)));
 
+// Reviews: a window that is open on arrival (close or minimise it, and the taskbar brings it back).
+// Each review shows the person's name linked to their site, then their words, folded after a few lines.
+const reviews = document.getElementById("reviews");
+document.getElementById("reviews-list").innerHTML = REVIEWS.map(r => `
+  <article class="review">
+    <div class="rv-head">${r.img ? `<img src="${r.img}" alt="">` : ""}<div>
+      <a class="rv-name" href="${r.url}" target="_blank" rel="noopener">${r.name}</a>
+      <a class="rv-site" href="${r.url}" target="_blank" rel="noopener">${r.site}</a></div></div>
+    <div class="rv-text">${r.text.map(p => `<p>${p}</p>`).join("")}</div>
+    <button type="button" class="rv-more" aria-expanded="false">Read full review</button>
+  </article>`).join("");
+reviews.addEventListener("click", e => {
+  const b = e.target.closest(".rv-more");
+  if (!b) return;
+  const open = b.closest(".review").classList.toggle("open");
+  b.textContent = open ? "Show less" : "Read full review";
+  b.setAttribute("aria-expanded", open);
+});
+setupWindow(reviews, { closable: false });
+addTask(reviews, "Reviews", "img/icons/star.svg");
+front(reviews);
+
 // The spinning photo (with Contact Me above it) can be dragged around on desktop; a plain click still toggles the hello balloon.
 const me = document.getElementById("me");
 let meMoved = false;

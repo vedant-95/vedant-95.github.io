@@ -24,7 +24,7 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 
 ## Decisions already made (keep these)
 - Financial markets window = his YouTube channel "Not a Hedge Fund" (@not.a.hedgefund, channel ID UCnMzS62iq4tpQ1WdRh0-AyA). It embeds the uploads playlist (`list=UU...`, the channel ID with UC swapped for UU), so new videos show up automatically. YouTube embeds only play on a real site (error 153 when opened directly or in previews).
-- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons split into two columns (`side` in `FOLDERS`): left = passion projects, music, gaming, financial markets; right = work, resume, LinkedIn, GitHub; Mail (`side: "top"`) sits right above the photo so contacting him is easy. The "vedant is a", status and reviews windows were removed on purpose. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
+- Theme is Windows XP (Dec 2026): Bliss wallpaper (`img/bliss.jpg`), blue taskbar, XP window chrome, icons in two columns on the left (`side` in `FOLDERS`): "left" = passion projects, music, gaming, financial markets; "right" = work, resume, LinkedIn, GitHub (since Dec 31 the "right" column sits beside the left one, not at the screen edge); Mail (`side: "top"`) sits right above the photo so contacting him is easy. The "vedant is a" and status windows were removed on purpose. Start is decorative for now; `START_MENU` in `content.js` is the hook for making it work later.
 - Icons with `href` (LinkedIn, GitHub, Mail) open links instead of windows. Brand logos are in `img/icons/*.svg`.
 - Look is inspired by tulsi.design (retro desktop OS), but every asset is original. Don't copy her images.
 - Section icons (work, passion projects, gaming) should be shiny/metallic 3D in the site's blue / lime / purple palette, not flat stock icons.
@@ -47,6 +47,11 @@ Plain static site: no build step, no framework. Run locally with `python3 -m htt
 - Refresh of positions/stats: run the build script on the newest ledger (the ledger file in his "Not a Hedge Fund" Claude project is updated after every daily session), commit `data/markets.json`, push. The S&P column fills itself a minute later. A day with no SPY close yet is written as `"s": null` and the chart stops at the last day that has one.
 - Footer reads "Updated <date>. Not financial advice." (Vedant asked on Dec 30 to drop "from my trading ledger" and "Percentages only"). The data is still percentages only.
 - Tracking started Nov 10, 2026, so the longer ranges show everything so far.
+
+## Reviews window
+- Brought back Dec 31, 2026 (Vedant asked). It is a real XP window (`#reviews` in index.html), open on arrival and docked top right on desktop, so social proof is visible without a click; close or minimise sends it to the taskbar, and maximising shows every review in full. On phones it sits in the page flow right under the photo and balloon.
+- Reviews live in `REVIEWS` in `content.js`: `name`, `url` (their site, the name links to it), `site` (link text), optional `img` (small round logo/photo), `text` (one string per paragraph, the person's words verbatim). Each review folds after a few lines with a "Read full review" button.
+- First review: Leo Teles (leohealingheart.com), the site built for him.
 
 ## Old Versions
 - Bottom-right "Old Versions" folder (`side: "corner"`) shows screenshots of past designs from `img/old/`. When the design changes again, screenshot the current site into `img/old/v2.webp` and add a `<figure>` to that folder's html in `content.js`.

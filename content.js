@@ -66,6 +66,20 @@ const BUILDS = [
 const BUILDS_HTML = `<div class="tiles">${BUILDS.map((b, i) =>
   `<a class="tile" href="${b.url}" target="_blank" data-i="${i}"><img src="${b.icon}" alt=""><span>${b.label || b.name}</span><small>${b.text}</small></a>`).join("")}</div>`;
 
+// Reviews panel (open on arrival, top right on desktop, under the photo on phones).
+// To add one: copy an entry below. url = their site, site = the text shown for it,
+// img = an optional small logo or photo, text = their words, one string per paragraph.
+const REVIEWS = [
+  { name: "Leo Teles", url: "https://leohealingheart.com/", site: "leohealingheart.com", img: "img/builds/leo.webp",
+    text: [
+      "Working with Vedant on my website has been a wonderful experience. As a guide, I wanted a website that would not only communicate what I do professionally but also reflect who I am as a person, my values, and the way I work with people. It was important to me that the website felt authentic, welcoming, and personal rather than simply looking like another therapist\u2019s website.",
+      "What I particularly appreciated about working with Vedant was his patience, responsiveness, and openness to feedback. I can be quite particular about details, and throughout the process, I felt comfortable expressing my opinions, changing my mind, and exploring different ideas with him. I felt heard and respected throughout our collaboration.",
+      "What I love most about the final result is that I can recognize myself in it. The website reflects my personality, my philosophy, and the kind of space I want to create for the people who come to work with me. It feels like an extension of who I am rather than just a marketing tool for my practice.",
+      "Although the website has only recently been launched, I feel much more confident sharing it with others and presenting my work to potential clients.",
+      "I would absolutely recommend Vedant, particularly to independent professionals, therapists, counselors, and anyone looking for someone who can translate their vision into something beautiful, meaningful, and authentic. Thank you, Vedant, for your patience, dedication, and care throughout this process."
+    ] }
+];
+
 const FOLDERS = [
   { id: "work", side: "right", label: "Work", icon: "briefcase", img: "img/icons/work.webp", title: "Work", width: 760,
     html: WORK_HTML },

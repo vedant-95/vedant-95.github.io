@@ -42,7 +42,7 @@ a{color:#0b4bd6}
 /* Desktop icons: one straight column, wrapping into a second column only on short screens */
 .icons{position:absolute;top:10px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
 .icons.left{left:10px}
-.icons.right{right:10px;flex-wrap:wrap-reverse}
+.icons.right{left:102px}
 .icons.corner{top:auto;right:10px;bottom:10px}
 .icons.top{position:relative;z-index:1;flex-direction:row;justify-content:center;align-content:center;margin-bottom:-55px}
 .icon{width:86px;background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-size:12px;line-height:1.25;text-align:center;text-decoration:none;padding:3px 2px;text-shadow:1px 1px 2px #000,0 0 3px rgba(0,0,0,.6)}
@@ -172,6 +172,29 @@ a{color:#0b4bd6}
 .tray{display:flex;align-items:center;padding:0 14px;color:#fff;border-left:1px solid #1042af;box-shadow:inset 1px 0 1px #18bbff;
   background:linear-gradient(180deg,#0c59b9 1%,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9 100%)}
 
+/* Reviews window: docked top right on desktop, open on arrival. Icons live in two columns on the left. */
+.reviews-win{position:absolute;top:10px;right:10px;width:310px;z-index:10;display:flex;flex-direction:column;max-height:calc(100% - 120px)}
+.reviews-win .body{flex:1;min-height:0;max-height:none;padding:12px 14px}
+.review+.review{margin-top:14px;padding-top:12px;border-top:1px dashed #bbb}
+.rv-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rv-head img{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #919b9c;background:#fff}
+.rv-name{display:block;font:700 14px/1.2 "Trebuchet MS",Tahoma,sans-serif;color:#0b4bd6;text-decoration:none}
+.rv-name:hover{text-decoration:underline}
+.rv-site{font-size:11px;color:#555}
+.rv-text{position:relative;max-height:8.6em;overflow:hidden;line-height:1.45;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.rv-text p{margin:0 0 8px}
+.review.open .rv-text{max-height:none;-webkit-mask-image:none;mask-image:none}
+.rv-more{margin-top:4px;font:11px Tahoma,sans-serif;padding:3px 10px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(180deg,#fff,#ece9d8);cursor:pointer;min-height:24px}
+.rv-more:hover{border-color:#e5a01a}
+.window.maxed.reviews-win{max-height:none}
+.window.maxed.reviews-win .body{padding:20px max(20px,calc(50% - 340px))}
+.window.maxed.reviews-win .rv-text{max-height:none;-webkit-mask-image:none;mask-image:none}
+.window.maxed.reviews-win .rv-more{display:none}
+/* Narrower desktops: centre the photo in the space between the icon columns and the reviews window. */
+@media (min-width:769px) and (max-width:1200px){.me{left:calc(50% - 62px)}}
+@media (min-width:769px) and (max-width:920px){.reviews-win{width:260px}.me{left:calc(50% - 37px)}.spin{width:250px}.hello{width:300px}}
+
 @media (max-width:768px){
   html,body{height:auto}body{overflow:visible}
   .desktop{position:static;padding:16px 16px 50px;display:flex;flex-direction:column;gap:18px}
@@ -182,6 +205,7 @@ a{color:#0b4bd6}
   .desktop{gap:10px}
   .icon{width:auto}
   .me{margin-top:10px}.spin{width:230px}
+  .reviews-win{position:static;order:3;width:auto;max-height:none;margin-top:8px}
   .hello{display:block;position:relative;left:auto;transform:none;width:auto;margin-top:16px}
   .folder{position:fixed!important;left:6px!important;right:6px;top:6px!important;width:auto!important}
   .folder .body{max-height:calc(100vh - 90px)}
