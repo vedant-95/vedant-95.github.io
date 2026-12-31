@@ -99,7 +99,9 @@ me.addEventListener("pointerdown", e => {
   const up = () => { me.classList.remove("dragging"); removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
   addEventListener("pointermove", move); addEventListener("pointerup", up);
 });
-me.onclick = e => { if (meMoved) { meMoved = false; return; } if (!e.target.closest(".icon")) me.classList.toggle("open"); };
+me.onclick = e => { if (meMoved) { meMoved = false; return; } if (!e.target.closest(".icon")) { me.classList.remove("intro"); me.classList.toggle("open"); } };
+// The balloon shows on arrival; once a mouse has been over the photo and leaves, it only shows on hover.
+me.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") me.classList.remove("intro"); });
 
 // Gaming window: live Dota 2 stats from OpenDota's free public API (no key needed).
 const DOTA_ID = 88101533;
